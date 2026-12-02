@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor Paciente as P
+participant Flutter as F
+participant "JWT / RegistroSinalVitalController" as C
+participant RegistroSinalVitalService as S
+participant MotorRegrasService as M
+database PostgreSQL as D
+P -> F : tipo e valor
+F -> C : POST /registrosinalvital
+C -> C : exigir PACIENTE; usar id do token
+C -> S : salvar(registro)
+S -> S : atribuir horaRegistro no servidor
+S -> D : salvar medição\nstatusAvaliacao = NAO_AVALIADO
+S -> M : analisarRegistro(salvo)
+M -> D : listar limiares do par paciente/tipo\n(ordenados, sem exigir resultado único)
+alt sem limiar configurado
+ M -> M : manter NAO_AVALIADO
+else com limiar
+ M -> M : avaliar pelo mais recente\n(e registrar aviso se houver duplicados)
+ M -> D : statusAvaliacao = AVALIADO\n+ eventual alerta
+end
+M --> S : avaliação concluída
+S --> C : medição com statusAvaliacao
+C --> F : 201
+F --> P : confirmar somente após resposta;\nexibir "Não avaliada" quando sem faixa
+note over F,D : Falha/timeout: informar confirmação incerta; consultar histórico.\nSem reenvio automático, idempotência ou fila offline.\nA medição nunca é gravada em silêncio sem estado de avaliação.
+
+@enduml

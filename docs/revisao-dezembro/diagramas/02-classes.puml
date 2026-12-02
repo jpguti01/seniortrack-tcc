@@ -1,0 +1,78 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+hide empty members
+abstract class Usuario <<MappedSuperclass>> {
+ id : Long
+ nome : String
+ email : String
+ senhaHash : String
+ versaoSessao : Integer
+}
+class Paciente <<Entity>> {
+ cuidador : Cuidador
+}
+class Cuidador <<Entity>> {
+ tokenFcm : String
+}
+class RegistroSinalVital <<Entity>> {
+ tipoSinalVital : TipoSinalVital
+ valorSinalVital : double
+ horaRegistro : LocalDateTime
+ statusAvaliacao : StatusAvaliacao
+ {NAO_AVALIADO | AVALIADO}
+}
+class LimiarSeguranca <<Entity>> {
+ valorMin : double
+ valorMax : double
+ referencia : String
+ contexto : String
+ atualizadoEm : LocalDateTime
+ versao : Long
+ --
+ unique (paciente, tipoSinalVital)
+}
+class Alerta <<Entity>> {
+ mensagem : String
+ gravidade : Gravidade
+ persistente : Boolean
+ resolvido : boolean
+}
+class SolicitacaoVinculo <<Entity>> {
+ status : Status
+}
+class Medicamento <<Entity>>
+class TomadaMedicamento <<Entity>>
+class CheckinBemEstar <<Entity>>
+class ChamadoSos <<Entity>>
+class ConviteCuidador <<Entity>> {
+ pacienteId : Long (PK)
+}
+class DesafioAcesso <<Entity>> {
+ usuarioId : Long / perfil : TipoUsuario
+}
+Usuario <|-- Paciente
+Usuario <|-- Cuidador
+Cuidador "0..1" -- "0..*" Paciente : cuidador atual
+Paciente "1" -- "0..*" RegistroSinalVital
+Paciente "1" -- "0..1 por tipo" LimiarSeguranca
+Cuidador "1" -- "0..*" LimiarSeguranca
+RegistroSinalVital "1" -- "0..1" Alerta
+Paciente "1" -- "0..*" SolicitacaoVinculo
+Cuidador "1" -- "0..*" SolicitacaoVinculo
+Paciente "1" -- "0..*" Medicamento
+Medicamento "1" -- "0..*" TomadaMedicamento
+Paciente "1" -- "0..*" CheckinBemEstar
+Paciente "1" -- "0..*" ChamadoSos
+ConviteCuidador ..> Paciente : pacienteId (sem associação JPA)
+DesafioAcesso ..> Usuario : usuarioId + perfil (sem associação JPA)
+note bottom of LimiarSeguranca : Um intervalo vigente\npor paciente e tipo\n(unicidade no banco).\n@Version é bloqueio\notimista; não é\nhistórico de vigência.
+note bottom of RegistroSinalVital : statusAvaliacao separa a\nmedição avaliada da que\nnunca foi avaliada.\nPressão só sistólica:\nnão classifica hipertensão.
+note bottom of Paciente : Troca de cuidador exige\nrevogação explícita.
+
+@enduml

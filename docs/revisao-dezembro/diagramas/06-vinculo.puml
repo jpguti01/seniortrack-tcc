@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor Cuidador as C
+actor Paciente as P
+participant CuidadorController as CC
+participant PacienteController as PC
+participant SolicitacaoVinculoService as S
+database PostgreSQL as D
+C -> CC : POST /cuidador/pacientes/vincular\nemailPaciente
+CC -> S : solicitar(cuidador autenticado, email)
+S -> D : procurar paciente / salvar PENDENTE se aplicável
+CC --> C : 202 genérico
+note over C,D : Pendente não concede acesso.
+P -> PC : GET /pacientes/solicitacoes-vinculo
+PC -> S : listarPendentes(paciente autenticado)
+S --> P : lista com DTO mínimo
+P -> PC : PUT /pacientes/solicitacoes-vinculo/{id}/{aceitar|recusar}
+PC -> PC : verificar proprietário da solicitação
+PC -> S : aceitar ou recusar
+alt recusa
+ S -> D : status RECUSADA
+else aceite e paciente já tem outro cuidador
+ S -> S : NegocioException\n"Encerre o vínculo atual antes de aceitar outro cuidador"
+ PC --> P : 400; vínculo anterior preservado
+else aceite do mesmo cuidador ou sem cuidador atual
+ S -> D : definir paciente.cuidador + status ACEITA
+ PC --> P : 204
+end
+== revogação explícita ==
+P -> PC : DELETE /pacientes/{id}/cuidador
+PC -> PC : garantirProprioPaciente
+PC -> S : revogarCuidador(pacienteId)
+S -> D : paciente.cuidador = null
+PC --> P : 204
+note over S,D : Um cuidador atual por paciente.\nA substituição silenciosa foi removida:\no paciente revoga antes de aceitar outro cuidador.
+
+@enduml

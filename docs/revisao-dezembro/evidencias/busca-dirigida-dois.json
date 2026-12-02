@@ -1,0 +1,60 @@
+[
+  {
+    "autor": "Seto",
+    "doi": "10.2196/jmir.1909",
+    "consulta": "\"10.2196/jmir.1909\"[AID]",
+    "retorno": 1,
+    "pmids": [
+      "22356799"
+    ],
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.2196%2Fjmir.1909%22%5BAID%5D&retmode=json"
+  },
+  {
+    "autor": "Takahashi",
+    "doi": "10.1001/archinternmed.2012.256",
+    "consulta": "\"10.1001/archinternmed.2012.256\"[AID]",
+    "retorno": 1,
+    "pmids": [
+      "22507696"
+    ],
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.1001%2Farchinternmed.2012.256%22%5BAID%5D&retmode=json"
+  },
+  {
+    "autor": "Scheibe",
+    "doi": "10.2196/27156",
+    "consulta": "\"10.2196/27156\"[AID]",
+    "retorno": 1,
+    "pmids": [
+      "34255664"
+    ],
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.2196%2F27156%22%5BAID%5D&retmode=json"
+  },
+  {
+    "autor": "Justa",
+    "doi": "10.29397/reciis.v17i3.3728",
+    "consulta": "\"10.29397/reciis.v17i3.3728\"[AID]",
+    "retorno": 0,
+    "pmids": [],
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.29397%2Freciis.v17i3.3728%22%5BAID%5D&retmode=json"
+  },
+  {
+    "autor": "Tan",
+    "doi": "10.1038/s41746-024-01182-w",
+    "consulta": "\"10.1038/s41746-024-01182-w\"[AID]",
+    "retorno": 1,
+    "pmids": [
+      "39025937"
+    ],
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.1038%2Fs41746-024-01182-w%22%5BAID%5D&retmode=json"
+  },
+  {
+    "autor": "Pare",
+    "doi": "10.2196/79797",
+    "consulta": "\"10.2196/79797\"[AID]",
+    "retorno": 1,
+    "pmids": [
+      "42302267"
+    ],
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.2196%2F79797%22%5BAID%5D&retmode=json"
+  }
+]

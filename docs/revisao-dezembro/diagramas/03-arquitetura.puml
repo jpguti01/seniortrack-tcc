@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+top to bottom direction
+component "Flutter\nTelas, Provider, ApiClient\nmarca medição NÃO AVALIADA\nvoz/PDF/Web Bluetooth condicional" as F
+component "Spring Security\nJWT, versão da sessão, CORS explícito" as S
+component "Controllers e DTOs\nPacienteController expõe\nrevogação do vínculo" as C
+component "Serviços\nAutorização, registro, limiar único,\nmotor de regras, medicamentos, bem-estar, SOS" as V
+component "Repositories\nSpring Data JPA / Hibernate\nconsulta de limiar sem resultado único" as R
+database "PostgreSQL\n12 entidades; Usuario sem tabela\nunique (paciente, tipo) em tb_limiar_seguranca\nstatus_avaliacao em tb_registro_sinal_vital" as D
+component "NotificacaoService\nminimização na saída" as N
+cloud "FCM / Twilio / webhook\nconfiguração externa" as X
+F --> S : HTTP JSON / JWT\nHTTPS exigido na publicação
+S --> C
+C --> V
+V --> R
+R --> D
+V --> N
+N --> X : texto genérico\nsem fila durável
+note right of V : O motor grava no registro\no estado da avaliação e\nnunca falha por limiar duplicado.
+
+@enduml

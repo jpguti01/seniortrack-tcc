@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor Cuidador as C
+participant LimiarSegurancaController as LC
+participant AutorizacaoService as A
+participant LimiarSegurancaService as LS
+participant MotorRegrasService as M
+database PostgreSQL as D
+participant NotificacaoService as N
+C -> LC : POST /limiarseguranca
+LC -> A : garantirCuidadorDoPaciente
+LC -> LS : salvar tipo, min, max, referência/contexto
+LS -> LS : exigir finitos e min < max
+LS -> D : listar limiares do par paciente/tipo
+alt já existe limiar
+ LS -> D : atualizar o vigente\n(sem nova linha)
+else primeiro limiar
+ LS -> D : inserir limiar\nunique (paciente, tipo)
+end
+LC --> C : 201
+... após registro de medição ...
+M -> D : listar limiares\ndo par (id desc)
+alt sem limiar
+ M -> D : NAO_AVALIADO\nsem alerta
+else com limiar
+ M -> M : avaliar pelo mais recente\n(inclusivo; margem 25%)
+ M -> D : AVALIADO
+ opt valor externo
+  M -> D : dia anterior /\nsalvar alerta
+  M -> N : notificarCuidador
+  N -> N : aviso genérico
+  N -> N : push condicional;\nexternos se urgente
+ end
+end
+note over LS,D : Um limiar vigente por paciente e tipo,\ngarantido por restrição de unicidade.\nA consulta ordenada não falha com\nlinhas duplicadas de bases antigas.\nHistórico de vigências continua em aberto.
+
+@enduml

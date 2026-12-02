@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+participant MotorRegrasService as M
+participant NotificacaoService as N
+database PostgreSQL as D
+participant "FirebaseMessaging (FCM)" as FCM
+participant "Canais externos\n(SMS / webhook)" as EXT
+actor Cuidador as C
+M -> D : salvar alerta (gravidade, persistente)
+M -> N : notificarCuidador(alerta)
+N -> N : montar texto genérico\nsem valor, tipo de sinal ou diagnóstico
+alt cuidador sem tokenFcm
+ N -> N : registrar em log e encerrar
+else cuidador com tokenFcm
+ N -> FCM : enviar aviso genérico
+ FCM --> C : push "Há uma informação de saúde para revisar"
+ opt gravidade CRITICA
+  N -> EXT : disparo assíncrono quando configurado
+ end
+end
+C -> C : abrir o aplicativo
+C -> D : GET /alertas/paciente/{id}\n(dados completos só após autenticação e autorização)
+note over N,EXT : Minimização na saída: o conteúdo clínico não trafega na notificação.\nEnvio é melhor esforço, sem fila durável nem confirmação de entrega:\no painel do cuidador permanece a fonte de verdade.
+
+@enduml

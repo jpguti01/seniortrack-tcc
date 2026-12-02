@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+left to right direction
+actor Paciente as P
+actor Cuidador as C
+actor "Provedor de identidade" as I
+actor "Canal externo" as N
+rectangle SeniorTrack {
+ usecase "Cadastrar e autenticar" as Login
+ usecase "Solicitar vínculo" as Sol
+ usecase "Aceitar/recusar vínculo" as Ace
+ usecase "Revogar cuidador" as Rev
+ usecase "Convidar cuidador" as Con
+ usecase "Registrar medição" as Reg
+ usecase "Avaliar faixa configurada" as Av
+ usecase "Gerar alerta\n[valor externo]" as Al
+ usecase "Corrigir/excluir última medição" as Ed
+ usecase "Configurar limiares" as Lim
+ usecase "Consultar histórico/painel" as Hist
+ usecase "Resolver alerta" as Res
+ usecase "Consultar relatório PDF" as PDF
+ usecase "Registrar bem-estar/SOS/dose" as Rot
+ usecase "Gerenciar medicamentos/atender SOS" as Med
+}
+P -- Login
+C -- Login
+I -- Login
+C -- Sol
+P -- Ace
+P -- Rev
+P -- Con
+P -- Reg
+Reg ..> Av : <<include>>
+Al ..> Av : <<extend>>
+N -- Al
+P -- Ed
+C -- Lim
+P -- Hist
+C -- Hist
+C -- Res
+C -- PDF
+P -- Rot
+C -- Med
+note bottom of Al : Mensagens externas genéricas;\nconsulta detalhada requer autenticação.
+note bottom of Ace : O aceite é recusado enquanto houver\noutro cuidador vinculado: a troca exige\nrevogar antes.
+
+@enduml
