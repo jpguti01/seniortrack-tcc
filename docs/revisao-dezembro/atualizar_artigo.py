@@ -120,12 +120,12 @@ def main():
         'combina análise documental, inspeção do código por dois autores, revisão narrativa de seis '
         'publicações e ensaios com dados sintéticos. A implementação utiliza Flutter, Java/Spring Boot e '
         'PostgreSQL. Na versão avaliada (tag v1.1.0-tcc1), foram aprovados cinco cenários funcionais, com '
-        '70 verificações HTTP, além de 48 testes Java e 56 testes Dart. Três casos de segurança do '
+        '70 verificações HTTP, além de 50 testes Java e 56 testes Dart. Três casos de segurança do '
         'paciente foram executados e reprovaram na versão anterior: a aceitação de um segundo cuidador '
         'substituía o primeiro sem aviso; dois limiares para o mesmo tipo faziam a medição ser gravada '
         'sem avaliação e sem alerta; e a medição sem limiar não recebia estado próprio. Os três foram '
         'corrigidos e reexecutados. O tempo entre o envio de uma medição fora da faixa e a consulta do '
-        'alerta pelo cuidador teve mediana de 85 ms e percentil 95 de 140 ms em 40 repetições, contra a '
+        'alerta pelo cuidador teve mediana de 90 ms e percentil 95 de 130 ms em 40 repetições, contra a '
         'meta de 2 s. O motor de regras foi exercitado em 120 exemplos sintéticos de fronteira cujo '
         'resultado esperado deriva da mesma regra implementada; essa verificação mede consistência '
         'interna, e não desempenho diagnóstico. Os resultados demonstram conformidade técnica no recorte '
@@ -137,13 +137,13 @@ def main():
         'combines documentary analysis, code inspection by two authors, a narrative review of six '
         'publications and testing with synthetic data. The implementation uses Flutter, Java/Spring Boot '
         'and PostgreSQL. In the evaluated version (tag v1.1.0-tcc1), five functional scenarios passed '
-        'with 70 HTTP checks, along with 48 Java tests and 56 Dart tests. Three patient-safety cases were '
+        'with 70 HTTP checks, along with 50 Java tests and 56 Dart tests. Three patient-safety cases were '
         'executed and failed in the previous version: accepting a second caregiver silently replaced the '
         'first; two thresholds for the same signal type caused the measurement to be stored without '
         'evaluation and without an alert; and a measurement with no threshold received no explicit state. '
         'All three were corrected and re-executed. The time from submitting an out-of-range measurement '
-        'to the caregiver being able to read the alert had a median of 85 ms and a 95th percentile of '
-        '140 ms over 40 repetitions, against a 2 s target. The rule engine was exercised on 120 synthetic '
+        'to the caregiver being able to read the alert had a median of 90 ms and a 95th percentile of '
+        '130 ms over 40 repetitions, against a 2 s target. The rule engine was exercised on 120 synthetic '
         'boundary examples whose expected result derives from the same implemented rule; this check '
         'measures internal consistency, not diagnostic performance. The findings support technical '
         'conformance within the tested scope, without establishing target-user usability or clinical '
@@ -155,13 +155,13 @@ def main():
         'El estudio combina análisis documental, inspección del código por dos autores, revisión narrativa '
         'de seis publicaciones y ensayos con datos sintéticos. La implementación utiliza Flutter, '
         'Java/Spring Boot y PostgreSQL. En la versión evaluada (etiqueta v1.1.0-tcc1) se aprobaron cinco '
-        'escenarios funcionales, con 70 verificaciones HTTP, además de 48 pruebas Java y 56 pruebas Dart. '
+        'escenarios funcionales, con 70 verificaciones HTTP, además de 50 pruebas Java y 56 pruebas Dart. '
         'Tres casos de seguridad del paciente fueron ejecutados y reprobaron en la versión anterior: '
         'aceptar un segundo cuidador sustituía al primero sin aviso; dos umbrales para el mismo tipo '
         'hacían que la medición se guardara sin evaluación y sin alerta; y la medición sin umbral no '
         'recibía un estado propio. Los tres fueron corregidos y reejecutados. El tiempo entre el envío de '
-        'una medición fuera del rango y la consulta de la alerta por el cuidador tuvo una mediana de 85 ms '
-        'y un percentil 95 de 140 ms en 40 repeticiones, frente a la meta de 2 s. El motor de reglas se '
+        'una medición fuera del rango y la consulta de la alerta por el cuidador tuvo una mediana de 90 ms '
+        'y un percentil 95 de 130 ms en 40 repeticiones, frente a la meta de 2 s. El motor de reglas se '
         'ejercitó en 120 ejemplos sintéticos de frontera cuyo resultado esperado deriva de la misma regla '
         'implementada; esa verificación mide consistencia interna, no desempeño diagnóstico. Los '
         'resultados respaldan la conformidad técnica del alcance probado, sin demostrar usabilidad con el '
@@ -372,7 +372,7 @@ def main():
          'não se afirma conformidade integral com as WCAG 2.2.'],
         ['RNF03 Desempenho',
          'Percentil 95 de até 2 s entre o registro e a disponibilidade do alerta.',
-         'Atendido: mediana de 85 ms e percentil 95 de 140 ms em 40 repetições do cenário "Limiares e '
+         'Atendido: mediana de 90 ms e percentil 95 de 130 ms em 40 repetições do cenário "Limiares e '
          'alertas"; 40 de 40 alertas gerados. Evidência: rnf03-alerta-amostras.csv. Ensaio de carga '
          'anterior, com 20 clientes e 12.000 amostras, registrou percentil 95 de 252 ms.'],
         ['RNF04 Disponibilidade',
@@ -398,7 +398,7 @@ def main():
          'chave permanecem planejadas.'],
         ['RNF09 Manutenibilidade',
          'Separação entre controlador, serviço, repositório e domínio, com testes no build.',
-         'Atendido: 48 testes Java e 56 testes Dart executados no build, sem falhas; flutter analyze sem '
+         'Atendido: 50 testes Java e 56 testes Dart executados no build, sem falhas; flutter analyze sem '
          'apontamentos.'],
         ['RNF10 Portabilidade',
          'Execução por pacote .jar ou contêiner, com configuração por ambiente e sem segredos '
@@ -423,8 +423,8 @@ def main():
     # 8. Secao 4.7: contagens da versao avaliada
     # ------------------------------------------------------------------
     substituir(doc, 'A revisão técnica registrou 38 testes Java e 51 testes Dart',
-        'A versão avaliada registrou 48 testes Java e 56 testes Dart aprovados, sem falhas ou erros '
-        'reportados; na revisão de 09/11/2026 eram 38 e 51, e o acréscimo corresponde aos dez testes '
+        'A versão avaliada registrou 50 testes Java e 56 testes Dart aprovados, sem falhas ou erros '
+        'reportados; na revisão de 09/11/2026 eram 38 e 51, e o acréscimo corresponde aos doze testes '
         'Java e cinco testes Dart escritos para os casos de segurança do paciente. Os testes Java '
         'utilizaram JDK 21; a tentativa com Java 25 apresenta incompatibilidade de Mockito/Byte Buddy. A '
         'contagem de declarações no código não equivale à contagem do executor e não mede cobertura. O '
@@ -448,7 +448,9 @@ def main():
         'de cuidadores ao próprio perfil e adotou DTO mínimo e notificações externas genéricas. A '
         'revisão de 02/12/2026 acrescentou correções cujo risco é de segurança do paciente, e não de '
         'confidencialidade: o fim da substituição silenciosa do cuidador, a unicidade do limiar por '
-        'paciente e tipo e o estado explícito da avaliação. Todas foram exercitadas em testes '
+        'paciente e tipo, o estado explícito da avaliação e o fim do aviso de alerta que ainda '
+        'alcançava o cuidador revogado, porque o motor de regras recorria a quem havia configurado o '
+        'limiar quando o paciente já não tinha vínculo. Todas foram exercitadas em testes '
         'automatizados e em ensaio de ponta a ponta. Transporte protegido, retenção, backups, proteção '
         'em repouso e controle dos relatórios exportados ainda exigem validação no ambiente de '
         'implantação.')
@@ -556,7 +558,7 @@ def main():
         'O atendimento à meta de desempenho do RNF03 foi medido. No cenário "Limiares e alertas", em 40 '
         'repetições independentes, cada uma com paciente, vínculo e limiar próprios, o tempo entre o '
         'envio de uma medição fora da faixa e a disponibilidade do alerta para consulta pelo cuidador '
-        'teve mediana de 85 ms, percentil 95 de 140 ms, mínimo de 45 ms e máximo de 156 ms, com 40 '
+        'teve mediana de 90 ms, percentil 95 de 130 ms, mínimo de 42 ms e máximo de 152 ms, com 40 '
         'alertas gerados em 40 tentativas. Todos os valores ficaram abaixo da meta de 2 s, com folga de '
         'mais de uma ordem de grandeza. Um ensaio de carga anterior, de 09/11/2026, com 20 clientes '
         'simultâneos e 12.000 amostras medidas, havia registrado mediana de 107 ms e percentil 95 de '
@@ -579,8 +581,8 @@ def main():
     substituir(doc, 'O SeniorTrack reúne Flutter, Spring Boot e PostgreSQL',
         'O SeniorTrack reúne Flutter, Spring Boot e PostgreSQL para organizar medições e acompanhamento '
         'por cuidadores. Na versão avaliada, identificada pela tag v1.1.0-tcc1, foram aprovados cinco '
-        'cenários funcionais com 70 verificações HTTP, 48 testes Java e 56 testes Dart. O tempo do '
-        'alerta foi medido e ficou abaixo da meta de 2 s, com mediana de 85 ms e percentil 95 de 140 ms '
+        'cenários funcionais com 70 verificações HTTP, 50 testes Java e 56 testes Dart. O tempo do '
+        'alerta foi medido e ficou abaixo da meta de 2 s, com mediana de 90 ms e percentil 95 de 130 ms '
         'em 40 repetições. Três casos de segurança do paciente reprovaram na versão anterior e foram '
         'corrigidos: a substituição silenciosa do cuidador, a perda da avaliação quando havia dois '
         'limiares para o mesmo tipo e a ausência de estado próprio para a medição não avaliada. O '
@@ -701,7 +703,7 @@ def main():
         'não reavalia o alerta nem recalcula o estado da avaliação.')
 
     quadro_testes = quadro_apos(doc, 'Quadro 6 – Resultados dos testes automatizados e funcionais')
-    definir_texto_celula(quadro_testes.rows[1].cells[1], '48 testes Java aprovados; sem falhas ou erros.')
+    definir_texto_celula(quadro_testes.rows[1].cells[1], '50 testes Java aprovados; sem falhas ou erros.')
     definir_texto_celula(quadro_testes.rows[1].cells[2],
         'Regras, acesso alternativo, sessões, convites, medicamentos, regressão de segurança e os dez '
         'testes de segurança do paciente (vínculo, unicidade do limiar e estado da avaliação); JDK 21.')
@@ -717,7 +719,7 @@ def main():
         '3 casos conformes após a correção; 40 repetições cronometradas.')
     definir_texto_celula(linha.cells[2],
         'Substituição de cuidador, limiar duplicado e medição sem limiar, executados antes e depois da '
-        'correção; tempo do alerta com mediana de 85 ms e percentil 95 de 140 ms.')
+        'correção; tempo do alerta com mediana de 90 ms e percentil 95 de 130 ms.')
 
     doc.save(str(SAIDA))
     print('artigo atualizado ->', SAIDA)

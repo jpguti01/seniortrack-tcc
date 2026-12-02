@@ -91,8 +91,18 @@ public class MotorRegrasService {
         // O registro recebido do controller so tem o id do paciente; o limiar
         // vem do banco com o paciente completo.
         Paciente paciente = limiar.getPaciente();
-        Cuidador cuidador = paciente != null && paciente.getCuidador() != null
-                ? paciente.getCuidador() : limiar.getCuidador();
+
+        // So notifica quem esta vinculado agora. LimiarSeguranca.cuidador
+        // registra quem configurou a faixa e nao concede acesso: usa-lo como
+        // alternativa faria o cuidador revogado continuar recebendo aviso de
+        // medicao fora da faixa, que e dado de saude do paciente. O alerta ja
+        // foi gravado acima e continua visivel para o proprio paciente.
+        Cuidador cuidador = paciente != null ? paciente.getCuidador() : null;
+        if (cuidador == null) {
+            log.info("Alerta {} do paciente {} gravado sem notificacao: o paciente nao tem cuidador vinculado.",
+                    alerta.getId(), pacienteId);
+            return;
+        }
         boolean critico = gravidade.get() == Gravidade.CRITICO;
         RegistroSinalVital.TipoSinalVital tipo = registro.getTipoSinalVital();
         String titulo = (critico ? "🚨 Alerta crítico: " : "⚠️ Alerta: ") + tipo.getRotulo();

@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-02T14:17:35.950204-03:00",
+  "data": "2026-12-02T15:16:21.787676-03:00",
   "rotulo": "depois",
   "ambiente": "Windows-11-10.0.26300-SP0",
   "base": "http://127.0.0.1:8082",
@@ -57,10 +57,10 @@
   "rnf03": {
     "repeticoes": 40,
     "alertas_gerados": 40,
-    "mediana_ms": 85.053,
-    "p95_ms": 140.088,
-    "minimo_ms": 44.748,
-    "maximo_ms": 156.044,
+    "mediana_ms": 90.412,
+    "p95_ms": 130.085,
+    "minimo_ms": 42.014,
+    "maximo_ms": 151.663,
     "meta_ms": 2000,
     "aprovado": true,
     "alcance": "Do envio da medicao fora da faixa ate o alerta ficar consultavel pelo cuidador, em maquina local, com canais externos desativados; nao mede entrega em aparelho."

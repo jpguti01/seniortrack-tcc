@@ -13,7 +13,11 @@ participant "FirebaseMessaging (FCM)" as FCM
 participant "Canais externos\n(SMS / webhook)" as EXT
 actor Cuidador as C
 M -> D : salvar alerta (gravidade, persistente)
-M -> N : notificarCuidador(alerta)
+alt paciente sem cuidador vinculado
+ M -> M : registrar em log\ne não notificar
+else paciente com cuidador vinculado
+ M -> N : notificarCuidador(cuidador vinculado)
+end
 N -> N : montar texto genérico\nsem valor, tipo de sinal ou diagnóstico
 alt cuidador sem tokenFcm
  N -> N : registrar em log e encerrar
@@ -26,6 +30,6 @@ else cuidador com tokenFcm
 end
 C -> C : abrir o aplicativo
 C -> D : GET /alertas/paciente/{id}\n(dados completos só após autenticação e autorização)
-note over N,EXT : Minimização na saída: o conteúdo clínico não trafega na notificação.\nEnvio é melhor esforço, sem fila durável nem confirmação de entrega:\no painel do cuidador permanece a fonte de verdade.
+note over N,EXT : Minimização na saída: o conteúdo clínico não trafega na notificação.\nO destino é sempre o cuidador vinculado no momento da avaliação:\nquem configurou o limiar e foi revogado não recebe mais aviso.\nEnvio é melhor esforço, sem fila durável nem confirmação de entrega:\no painel do cuidador permanece a fonte de verdade.
 
 @enduml

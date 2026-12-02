@@ -303,4 +303,57 @@ class SegurancaPacienteTest {
         assertNotNull(registro.getStatusAvaliacao());
         assertEquals(StatusAvaliacao.NAO_AVALIADO, registro.getStatusAvaliacao());
     }
+
+    // ------------------------------------------------------------------
+    // C4 - depois da revogacao, o cuidador que perdeu o vinculo nao pode
+    //      continuar recebendo aviso de alerta do paciente. O limiar guarda
+    //      quem o configurou, e esse campo nao pode servir de atalho para
+    //      notificar quem nao tem mais acesso.
+    // ------------------------------------------------------------------
+
+    @Test
+    void alertaNaoNotificaCuidadorRevogado() {
+        Paciente paciente = paciente(10L);
+        Cuidador revogado = cuidador(1L, "Revogado");
+        paciente.setCuidador(null);
+
+        LimiarSegurancaRepository limiares = mock(LimiarSegurancaRepository.class);
+        AlertaRepository alertas = mock(AlertaRepository.class);
+        RegistroSinalVitalRepository registros = mock(RegistroSinalVitalRepository.class);
+        NotificacaoService notificacoes = mock(NotificacaoService.class);
+        when(limiares.findByPacienteIdAndTipoSinalVitalOrderByIdDesc(10L, TipoSinalVital.GLICEMIA))
+                .thenReturn(List.of(limiar(7L, paciente, revogado, 80, 130)));
+        when(registros.save(any(RegistroSinalVital.class))).thenAnswer(i -> i.getArgument(0));
+
+        RegistroSinalVital registro = registro(paciente, 200);
+        new MotorRegrasService(limiares, alertas, registros, notificacoes).analisarRegistro(registro);
+
+        verify(alertas).save(any());
+        assertEquals(StatusAvaliacao.AVALIADO, registro.getStatusAvaliacao(),
+                "o alerta continua sendo gravado para o paciente ver no proprio historico");
+        verify(notificacoes, never()).notificarCuidador(any(), any(), any(), anyBoolean());
+    }
+
+    @Test
+    void alertaNotificaOCuidadorVinculadoNoMomentoDaAvaliacao() {
+        Paciente paciente = paciente(10L);
+        Cuidador antigo = cuidador(1L, "Antigo");
+        Cuidador atual = cuidador(2L, "Atual");
+        paciente.setCuidador(atual);
+
+        LimiarSegurancaRepository limiares = mock(LimiarSegurancaRepository.class);
+        RegistroSinalVitalRepository registros = mock(RegistroSinalVitalRepository.class);
+        NotificacaoService notificacoes = mock(NotificacaoService.class);
+        when(limiares.findByPacienteIdAndTipoSinalVitalOrderByIdDesc(10L, TipoSinalVital.GLICEMIA))
+                .thenReturn(List.of(limiar(7L, paciente, antigo, 80, 130)));
+        when(registros.save(any(RegistroSinalVital.class))).thenAnswer(i -> i.getArgument(0));
+
+        new MotorRegrasService(limiares, mock(AlertaRepository.class), registros, notificacoes)
+                .analisarRegistro(registro(paciente, 200));
+
+        ArgumentCaptor<Cuidador> destino = ArgumentCaptor.forClass(Cuidador.class);
+        verify(notificacoes).notificarCuidador(destino.capture(), any(), any(), anyBoolean());
+        assertSame(atual, destino.getValue(),
+                "o aviso vai para o cuidador vinculado, nao para quem configurou o limiar");
+    }
 }

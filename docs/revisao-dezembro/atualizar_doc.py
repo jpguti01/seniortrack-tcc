@@ -38,9 +38,9 @@ def main():
         'PostgreSQL. O desenvolvimento compreende requisitos, priorização MoSCoW, histórias de usuário e '
         'modelagem de casos de uso, classes e sequência. A versão avaliada é a tag v1.1.0-tcc1 do '
         'repositório do projeto. Com dados sintéticos, foram aprovados cinco cenários funcionais de API, '
-        'com 70 verificações HTTP, além de 48 testes automatizados Java e 56 testes Dart. O tempo entre '
-        'o envio de uma medição fora da faixa e a consulta do alerta pelo cuidador teve mediana de 85 ms '
-        'e percentil 95 de 140 ms em 40 repetições, atendendo à meta de 2 s do RNF03. Três casos de '
+        'com 70 verificações HTTP, além de 50 testes automatizados Java e 56 testes Dart. O tempo entre '
+        'o envio de uma medição fora da faixa e a consulta do alerta pelo cuidador teve mediana de 90 ms '
+        'e percentil 95 de 130 ms em 40 repetições, atendendo à meta de 2 s do RNF03. Três casos de '
         'segurança do paciente reprovaram na versão anterior e foram corrigidos: a aceitação de um '
         'segundo cuidador substituía o primeiro sem aviso; dois limiares para o mesmo tipo faziam a '
         'medição ser gravada sem avaliação e sem alerta; e a medição sem limiar não recebia estado '
@@ -57,9 +57,9 @@ def main():
         'and PostgreSQL. The development comprises requirements, MoSCoW prioritization, user stories and '
         'use case, class and sequence modeling. The evaluated version is tag v1.1.0-tcc1 of the project '
         'repository. Using synthetic data, five functional API scenarios passed with 70 HTTP checks, in '
-        'addition to 48 automated Java tests and 56 Dart tests. The time from submitting an out-of-range '
-        'measurement to the caregiver being able to read the alert had a median of 85 ms and a 95th '
-        'percentile of 140 ms over 40 repetitions, meeting the 2 s target of RNF03. Three patient-safety '
+        'addition to 50 automated Java tests and 56 Dart tests. The time from submitting an out-of-range '
+        'measurement to the caregiver being able to read the alert had a median of 90 ms and a 95th '
+        'percentile of 130 ms over 40 repetitions, meeting the 2 s target of RNF03. Three patient-safety '
         'cases failed in the previous version and were corrected: accepting a second caregiver silently '
         'replaced the first; two thresholds for the same signal type caused the measurement to be stored '
         'without evaluation and without an alert; and a measurement with no threshold received no '
@@ -131,19 +131,21 @@ def main():
         'idosa saudável (80 a 130 mg/dL); a faixa de peso é exclusivamente sintética.')
 
     substituir(doc, 'As suítes automatizadas registraram 38 testes Java',
-        'As suítes automatizadas registraram 48 testes Java aprovados, sem falhas ou erros, e 56 testes '
+        'As suítes automatizadas registraram 50 testes Java aprovados, sem falhas ou erros, e 56 testes '
         'Dart aprovados; eram 38 e 51 em 09/11/2026, e o acréscimo corresponde aos testes escritos para '
         'os casos de segurança do paciente. A execução de referência dos testes Java utilizou JDK 21; a '
         'tentativa com Java 25 apresenta incompatibilidade de Mockito/Byte Buddy. O analisador do '
         'Flutter não apontou problemas. Foram corrigidos, em 09/11/2026, CORS permissivo, consulta geral '
         'de cuidadores e exposição de dados pessoais nas notificações; e, em 02/12/2026, a substituição '
-        'silenciosa do cuidador, a ausência de unicidade do limiar e a ausência de estado explícito da '
-        'avaliação.')
+        'silenciosa do cuidador, a ausência de unicidade do limiar, a ausência de estado explícito da '
+        'avaliação e o aviso de alerta que ainda alcançava o cuidador revogado, porque o motor de '
+        'regras recorria ao cuidador que havia configurado o limiar quando o paciente já não tinha '
+        'vínculo; essa última correção é coberta por dois testes automatizados.')
 
     substituir(doc, 'A avaliação apresentada concentra-se nos cenários funcionais em ambiente local',
         'A meta de desempenho do RNF03 foi medida. No cenário "Limiares e alertas", em 40 repetições '
         'independentes, o tempo entre o envio de uma medição fora da faixa e a disponibilidade do alerta '
-        'para consulta pelo cuidador teve mediana de 85 ms, percentil 95 de 140 ms e máximo de 156 ms, '
+        'para consulta pelo cuidador teve mediana de 90 ms, percentil 95 de 130 ms e máximo de 152 ms, '
         'com 40 alertas gerados em 40 tentativas, todos abaixo da meta de 2 s. Um ensaio de carga '
         'anterior, com 20 clientes simultâneos e 12.000 amostras, havia registrado percentil 95 de '
         '252 ms no tempo de resposta do registro. As medidas foram obtidas em máquina local, com canais '
@@ -238,8 +240,8 @@ def main():
     # ------------------------------------------------------------------
     quadro_rnf = quadro_apos(doc, 'Quadro 2 – Requisitos não funcionais')
     definir_texto_celula(quadro_rnf.rows[3].cells[2],
-        'Meta p95 ≤ 2 s entre o registro e a disponibilidade do alerta. Medido: mediana de 85 ms e p95 '
-        'de 140 ms em 40 repetições do cenário "Limiares e alertas"; ensaio de carga anterior com 20 '
+        'Meta p95 ≤ 2 s entre o registro e a disponibilidade do alerta. Medido: mediana de 90 ms e p95 '
+        'de 130 ms em 40 repetições do cenário "Limiares e alertas"; ensaio de carga anterior com 20 '
         'clientes registrou p95 de 252 ms. M.')
     definir_texto_celula(quadro_rnf.rows[5].cells[2],
         'Autenticação JWT e checagens por perfil e associação. A revogação de vínculo pelo paciente foi '
