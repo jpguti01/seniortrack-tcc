@@ -24,6 +24,9 @@ public class NotificacaoService {
 
     private static final Logger log = LoggerFactory.getLogger(NotificacaoService.class);
 
+    public static final String TITULO_PUBLICO = "SeniorTrack";
+    public static final String MENSAGEM_PUBLICA = "Há uma atualização no aplicativo. Entre na sua conta para consultar.";
+
     private final List<CanalNotificacaoExterno> canaisExternos;
 
     public NotificacaoService(List<CanalNotificacaoExterno> canaisExternos) {
@@ -35,7 +38,8 @@ public class NotificacaoService {
             log.warn("Evento sem cuidador vinculado - nenhuma notificacao enviada: {}", titulo);
             return;
         }
-        enviarPush(cuidador.getTokenFcm(), titulo, mensagem);
+        // A minimizacao ocorre na fronteira de saida para abranger alertas, SOS e medicamentos.
+        enviarPush(cuidador.getTokenFcm(), TITULO_PUBLICO, MENSAGEM_PUBLICA);
         if (!urgente) {
             return;
         }
@@ -43,9 +47,9 @@ public class NotificacaoService {
             if (!canal.ativo()) continue;
             CompletableFuture.runAsync(() -> {
                 try {
-                    canal.enviar(cuidador.getTelefone(), titulo, mensagem);
+                    canal.enviar(cuidador.getTelefone(), TITULO_PUBLICO, MENSAGEM_PUBLICA);
                 } catch (Exception e) {
-                    log.warn("Falha ao notificar o cuidador {} por {}: {}", cuidador.getId(), canal.nome(), e.getMessage());
+                    log.warn("Falha no canal de notificacao {} ({})", canal.nome(), e.getClass().getSimpleName());
                 }
             });
         }
@@ -72,7 +76,7 @@ public class NotificacaoService {
             String resposta = FirebaseMessaging.getInstance().send(message);
             log.info("Notificacao push enviada: {}", resposta);
         } catch (Exception e) {
-            log.warn("Erro ao enviar notificacao push: {}", e.getMessage());
+            log.warn("Erro ao enviar notificacao push ({})", e.getClass().getSimpleName());
         }
     }
 }

@@ -54,8 +54,6 @@ public class WebhookNotificacaoCanal implements CanalNotificacaoExterno {
         Map<String, Object> corpo = new LinkedHashMap<>();
         corpo.put("titulo", titulo);
         corpo.put("mensagem", mensagem);
-        corpo.put("telefone", telefoneDestino);
-        corpo.put("telefoneE164", TwilioNotificacaoCanal.paraE164(telefoneDestino).orElse(null));
         corpo.put("enviadoEm", LocalDateTime.now().toString());
 
         HttpRequest.Builder requisicao = HttpRequest.newBuilder()
@@ -68,7 +66,7 @@ public class WebhookNotificacaoCanal implements CanalNotificacaoExterno {
         }
         HttpResponse<Void> resposta = http.send(requisicao.build(), HttpResponse.BodyHandlers.discarding());
         if (resposta.statusCode() >= 300) {
-            log.warn("Webhook de notificacao respondeu HTTP {}.", resposta.statusCode());
+            throw new java.io.IOException("Webhook respondeu HTTP " + resposta.statusCode());
         }
     }
 }

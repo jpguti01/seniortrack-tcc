@@ -24,6 +24,7 @@ exemplo):
 | `DB_PASSWORD` | **Sim**, em qualquer ambiente real | `sua-senha-aqui` |
 | `JWT_SECRET` | **Sim**, em qualquer ambiente real | uma string aleatória longa (32+ bytes) |
 | `JWT_EXPIRATION_MINUTES` | Não (default: 120) | `120` |
+| `CORS_ALLOWED_ORIGINS` | Na publicação, configure a origem real; padrão local exato | `http://localhost:5050,https://app.exemplo.com` |
 | `FIREBASE_CREDENTIALS_PATH` | Não (sem ela, notificações push ficam desativadas) | `C:/chaves/firebase-service-account.json` |
 
 Para o Firebase: copie `src/main/resources/firebase-service-account.json.example`,
@@ -39,6 +40,29 @@ mvn spring-boot:run
 
 A aplicação sobe em `http://localhost:8080`. O Hibernate cria/atualiza as
 tabelas automaticamente (`spring.jpa.hibernate.ddl-auto=update`).
+
+### Revisão de 09/11/2026
+
+`GET /cuidador` e `GET /cuidador/{id}` retornam apenas o próprio cadastro do
+cuidador autenticado, com `id`, `nome` e `email`; pacientes e outros cuidadores
+recebem recusa. CORS exige origens explícitas e não substitui autorização JWT.
+
+`NotificacaoService` usa título e corpo genéricos na fronteira de saída, incluindo
+SOS e medicamentos. O webhook não recebe telefone; SMS/WhatsApp usam o destinatário
+necessário ao transporte. Integrações que antes roteavam pelo telefone no webhook
+precisam ser adaptadas ao aviso genérico. Detalhes são consultados no app autenticado.
+
+O limiar aceita `referencia` e `contexto`, e registra `atualizadoEm` e `versao`
+otimista. Campos novos são adicionados pelo Hibernate em desenvolvimento; não
+constituem histórico de vigências. Na ausência de referência, a resposta explicita
+que ela não foi declarada. Os valores precisam ser finitos e mínimo < máximo.
+Não há configuração clínica universal automática. O sistema não permite
+classificar hipertensão porque não registra diastólica e contexto suficiente.
+
+Os ensaios usam PostgreSQL próprio na porta 55432 e API na 8082, preservando os
+bancos e contas de demonstração. Consulte os scripts e relatórios em
+`../docs/revisao-professor/`. Os testes Java devem rodar em Java 21: o Mockito
+versionado no projeto não suporta o Java 25 sem adaptações.
 
 ## Autenticação
 

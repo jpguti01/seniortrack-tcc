@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
@@ -11,8 +12,20 @@ import 'api_exception.dart';
 /// A URL base pode ser trocada em tempo de build, sem mudar o código:
 ///   flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080
 class ApiClient {
-  ApiClient._();
+  ApiClient._() : _cliente = http.Client();
   static final ApiClient instancia = ApiClient._();
+
+  /// Transporte controlado para verificar falhas sem depender de um provedor real.
+  ApiClient.paraTeste(
+      {required http.Client cliente,
+      Duration limite = const Duration(seconds: 15)})
+      : _cliente = cliente,
+        _limite = limite,
+        _teste = true;
+
+  final http.Client _cliente;
+  Duration _limite = const Duration(seconds: 15);
+  bool _teste = false;
 
   static const String _baseUrl = String.fromEnvironment(
     'API_BASE_URL',
@@ -49,7 +62,7 @@ class ApiClient {
 
   Future<Map<String, String>> _headers({bool autenticado = true}) async {
     final headers = {'Content-Type': 'application/json'};
-    if (autenticado) {
+    if (autenticado && !_teste) {
       final token = await lerToken();
       if (token != null) {
         headers['Authorization'] = 'Bearer $token';
@@ -86,33 +99,50 @@ class ApiClient {
   }
 
   Future<dynamic> get(String caminho, {Map<String, String>? query}) async {
-    final resposta =
-        await http.get(_uri(caminho, query), headers: await _headers());
+    final headers = await _headers();
+    final resposta = await _comRede(
+        () => _cliente.get(_uri(caminho, query), headers: headers));
     return _tratarResposta(resposta);
   }
 
   Future<dynamic> post(String caminho,
       {Object? corpo, bool autenticado = true}) async {
-    final resposta = await http.post(
-      _uri(caminho),
-      headers: await _headers(autenticado: autenticado),
-      body: corpo == null ? null : jsonEncode(corpo),
-    );
+    final headers = await _headers(autenticado: autenticado);
+    final resposta = await _comRede(() => _cliente.post(
+          _uri(caminho),
+          headers: headers,
+          body: corpo == null ? null : jsonEncode(corpo),
+        ));
     return _tratarResposta(resposta);
   }
 
   Future<dynamic> put(String caminho, {Object? corpo}) async {
-    final resposta = await http.put(
-      _uri(caminho),
-      headers: await _headers(),
-      body: corpo == null ? null : jsonEncode(corpo),
-    );
+    final headers = await _headers();
+    final resposta = await _comRede(() => _cliente.put(
+          _uri(caminho),
+          headers: headers,
+          body: corpo == null ? null : jsonEncode(corpo),
+        ));
     return _tratarResposta(resposta);
   }
 
   Future<dynamic> delete(String caminho) async {
+    final headers = await _headers();
     final resposta =
-        await http.delete(_uri(caminho), headers: await _headers());
+        await _comRede(() => _cliente.delete(_uri(caminho), headers: headers));
     return _tratarResposta(resposta);
+  }
+
+  Future<http.Response> _comRede(
+      Future<http.Response> Function() enviar) async {
+    try {
+      return await enviar().timeout(_limite);
+    } on TimeoutException {
+      throw ApiException(0,
+          'A confirmação não chegou. Verifique o histórico antes de tentar novamente.');
+    } on http.ClientException {
+      throw ApiException(0,
+          'Falha de conexão. Não foi possível confirmar a operação. Verifique sua rede e o histórico.');
+    }
   }
 }

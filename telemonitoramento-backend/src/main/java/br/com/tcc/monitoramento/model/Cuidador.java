@@ -48,6 +48,7 @@ public class Cuidador extends Usuario {
 
     }
 
+    @JsonIgnore
     public String getTokenFcm() {
         return tokenFcm;
     }

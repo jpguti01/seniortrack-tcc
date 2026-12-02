@@ -57,7 +57,18 @@ Pré-requisitos: Java 21, PostgreSQL e Flutter (Dart 3.3 ou mais novo).
    ```bash
    cd telemonitoramento-frontend
    flutter pub get
-   flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080
+   flutter run -d chrome --web-port=5050 --dart-define=API_BASE_URL=http://localhost:8080
    ```
 
 4. Crie uma conta de paciente e uma de cuidador na tela de cadastro.
+
+## Revisão técnica do TCC — 09/11/2026
+
+A API aceita por padrão a origem exata `http://localhost:5050`. Para outro
+ambiente, configure `CORS_ALLOWED_ORIGINS` com as origens completas separadas por
+vírgula. Consultas cadastrais de cuidadores estão restritas ao próprio perfil;
+notificações externas usam conteúdo genérico, com detalhes na consulta autenticada.
+
+Documentos revisados e relatório ponto a ponto: `ENTREGA-REVISAO-TCC1/`.
+Scripts, diagramas editáveis e evidências reproduzíveis:
+[`docs/revisao-professor/`](docs/revisao-professor/).

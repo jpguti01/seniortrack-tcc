@@ -128,17 +128,25 @@ public class CuidadorController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Cuidador>> listar(){
-        List<Cuidador> listaCuidador = cuidadorService.listar();
-        return ResponseEntity.ok(listaCuidador);
+    public ResponseEntity<List<br.com.tcc.monitoramento.dto.CuidadorResumoResponse>> listar(
+            @AuthenticationPrincipal UsuarioAutenticado usuario){
+        garantirCuidador(usuario);
+        Cuidador proprio = cuidadorService.buscarPorId(usuario.getId());
+        return ResponseEntity.ok(proprio == null ? List.of() :
+                List.of(new br.com.tcc.monitoramento.dto.CuidadorResumoResponse(proprio)));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Cuidador> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<br.com.tcc.monitoramento.dto.CuidadorResumoResponse> buscarPorId(@PathVariable Long id,
+            @AuthenticationPrincipal UsuarioAutenticado usuario) {
+        garantirCuidador(usuario);
+        if (!usuario.getId().equals(id)) {
+            throw new AccessDeniedException("Apenas o proprio cadastro pode ser consultado nesta rota.");
+        }
         Cuidador cuidador = cuidadorService.buscarPorId(id);
         if (cuidador == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(cuidador);
+        return ResponseEntity.ok(new br.com.tcc.monitoramento.dto.CuidadorResumoResponse(cuidador));
     }
 }

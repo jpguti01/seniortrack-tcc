@@ -5,3 +5,13 @@
 /*.docx
 /*.pdf
 .vercel/
+__pycache__/
+
+# Pastas de entrega e revisao: contem os documentos do TCC (nomes e RAs dos
+# integrantes) e copias de normas de terceiros. Nada disso vai para o
+# repositorio publico. As evidencias reproduziveis ficam em docs/revisao-dezembro.
+/ENTREGA-REVISAO-TCC1/
+/ENTREGA-REVISAO-TCC1.zip
+/SUBMISSAO-RECIIS/
+/docs/revisao-professor/
+/docs/revisao-final/
