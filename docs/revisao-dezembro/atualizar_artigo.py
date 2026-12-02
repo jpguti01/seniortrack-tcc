@@ -119,7 +119,7 @@ def main():
         'para organizar medições de saúde de pessoas idosas e o acompanhamento por cuidadores. O estudo '
         'combina análise documental, inspeção do código por dois autores, revisão narrativa de seis '
         'publicações e ensaios com dados sintéticos. A implementação utiliza Flutter, Java/Spring Boot e '
-        'PostgreSQL. Na versão avaliada (tag v1.1.0-tcc1), foram aprovados cinco cenários funcionais, com '
+        'PostgreSQL. Na versão avaliada (tag v1.1.1-tcc1), foram aprovados cinco cenários funcionais, com '
         '70 verificações HTTP, além de 50 testes Java e 56 testes Dart. Três casos de segurança do '
         'paciente foram executados e reprovaram na versão anterior: a aceitação de um segundo cuidador '
         'substituía o primeiro sem aviso; dois limiares para o mesmo tipo faziam a medição ser gravada '
@@ -136,7 +136,7 @@ def main():
         'prototype for organizing older adults’ health measurements and caregiver follow-up. The study '
         'combines documentary analysis, code inspection by two authors, a narrative review of six '
         'publications and testing with synthetic data. The implementation uses Flutter, Java/Spring Boot '
-        'and PostgreSQL. In the evaluated version (tag v1.1.0-tcc1), five functional scenarios passed '
+        'and PostgreSQL. In the evaluated version (tag v1.1.1-tcc1), five functional scenarios passed '
         'with 70 HTTP checks, along with 50 Java tests and 56 Dart tests. Three patient-safety cases were '
         'executed and failed in the previous version: accepting a second caregiver silently replaced the '
         'first; two thresholds for the same signal type caused the measurement to be stored without '
@@ -154,7 +154,7 @@ def main():
         'académico para organizar mediciones de salud de personas mayores y el seguimiento por cuidadores. '
         'El estudio combina análisis documental, inspección del código por dos autores, revisión narrativa '
         'de seis publicaciones y ensayos con datos sintéticos. La implementación utiliza Flutter, '
-        'Java/Spring Boot y PostgreSQL. En la versión evaluada (etiqueta v1.1.0-tcc1) se aprobaron cinco '
+        'Java/Spring Boot y PostgreSQL. En la versión evaluada (etiqueta v1.1.1-tcc1) se aprobaron cinco '
         'escenarios funcionales, con 70 verificaciones HTTP, además de 50 pruebas Java y 56 pruebas Dart. '
         'Tres casos de seguridad del paciente fueron ejecutados y reprobaron en la versión anterior: '
         'aceptar un segundo cuidador sustituía al primero sin aviso; dos umbrales para el mismo tipo '
@@ -237,7 +237,7 @@ def main():
     substituir(doc, 'A inspeção inicial examinou a versão 906b527',
         'A inspeção inicial examinou a versão 906b527a95078b38825fcdb3dc6edf58a21048d8 do repositório '
         'seniortrack-tcc, referência histórica do estado anterior às correções. A versão avaliada neste '
-        'artigo é a tag v1.1.0-tcc1, commit 8a592ec1e815d9870591fd15c07ec2da462cec17, que incorpora as '
+        'artigo é a tag v1.1.1-tcc1, commit 1aa424cb7e83be6c02f83703c8eda73f3f05df92, que incorpora as '
         'correções de segurança de 09/11/2026 e as correções de segurança do paciente de 02/12/2026 '
         '(Jpguti01, 2026). Todos os números apresentados nas seções 4.7 e 6 referem-se a essa tag. A '
         'seção Disponibilidade indica endereço, licença e instruções de execução.')
@@ -359,7 +359,7 @@ def main():
     fonte_q4 = achar(doc, 'Fonte: elaboração dos autores a partir dos requisitos do TCC')
     pq5 = inserir_paragrafo_depois(fonte_q4, 'Quadro 5 – Rastreabilidade dos requisitos não funcionais na versão avaliada')
     quadro5 = [
-        ['Requisito', 'Meta declarada na especificação', 'Situação e evidência na tag v1.1.0-tcc1'],
+        ['Requisito', 'Meta declarada na especificação', 'Situação e evidência na tag v1.1.1-tcc1'],
         ['RNF01 Segurança e privacidade',
          'Senhas com hash, minimização de dados e origens controladas.',
          'Atendido no recorte: BCrypt, CORS por origem exata, DTO mínimo na consulta cadastral e '
@@ -417,7 +417,7 @@ def main():
     tbl5.addnext(fonte5)
     definir_texto(docx.text.paragraph.Paragraph(fonte5, fonte_q1._parent),
                   'Fonte: elaboração dos autores a partir da especificação do TCC e das evidências de '
-                  'ensaio da tag v1.1.0-tcc1.')
+                  'ensaio da tag v1.1.1-tcc1.')
 
     # ------------------------------------------------------------------
     # 8. Secao 4.7: contagens da versao avaliada
@@ -580,7 +580,7 @@ def main():
     # ------------------------------------------------------------------
     substituir(doc, 'O SeniorTrack reúne Flutter, Spring Boot e PostgreSQL',
         'O SeniorTrack reúne Flutter, Spring Boot e PostgreSQL para organizar medições e acompanhamento '
-        'por cuidadores. Na versão avaliada, identificada pela tag v1.1.0-tcc1, foram aprovados cinco '
+        'por cuidadores. Na versão avaliada, identificada pela tag v1.1.1-tcc1, foram aprovados cinco '
         'cenários funcionais com 70 verificações HTTP, 50 testes Java e 56 testes Dart. O tempo do '
         'alerta foi medido e ficou abaixo da meta de 2 s, com mediana de 90 ms e percentil 95 de 130 ms '
         'em 40 repetições. Três casos de segurança do paciente reprovaram na versão anterior e foram '
@@ -607,8 +607,8 @@ def main():
     blocos = [
         ('Disponibilidade de código, dados e evidências', 'Heading 1'),
         ('O código-fonte avaliado neste artigo está disponível em '
-         'https://github.com/jpguti01/seniortrack-tcc, na tag v1.1.0-tcc1, correspondente ao commit '
-         '8a592ec1e815d9870591fd15c07ec2da462cec17. Os scripts que reproduzem os ensaios e as '
+         'https://github.com/jpguti01/seniortrack-tcc, na tag v1.1.1-tcc1, correspondente ao commit '
+         '1aa424cb7e83be6c02f83703c8eda73f3f05df92. Os scripts que reproduzem os ensaios e as '
          'evidências citadas nas seções 4.7 e 6 estão em docs/revisao-dezembro: ensaio_seguranca.py '
          'executa os três casos de segurança do paciente e a medição do RNF03, executar_ensaio.py '
          'executa os cinco cenários funcionais e as séries sintéticas, e iniciar_backend.ps1 sobe o '
@@ -660,8 +660,8 @@ def main():
     # ------------------------------------------------------------------
     substituir(doc, 'JPGUTI01.',
         'JPGUTI01. SeniorTrack: telemonitoramento de sinais vitais para idosos. [Código-fonte]. GitHub, '
-        '2026. Versão avaliada: tag v1.1.0-tcc1, commit 8a592ec1e815d9870591fd15c07ec2da462cec17. '
-        'Disponível em: https://github.com/jpguti01/seniortrack-tcc/tree/v1.1.0-tcc1. Acesso em: 2 dez. '
+        '2026. Versão avaliada: tag v1.1.1-tcc1, commit 1aa424cb7e83be6c02f83703c8eda73f3f05df92. '
+        'Disponível em: https://github.com/jpguti01/seniortrack-tcc/tree/v1.1.1-tcc1. Acesso em: 2 dez. '
         '2026.')
 
     ref_scheibe = achar(doc, 'SCHEIBE, Madlen et al.')

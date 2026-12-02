@@ -36,7 +36,7 @@ def main():
         'telemonitoramento básico para registro de pressão arterial, glicemia e peso de pessoas idosas e '
         'acompanhamento por cuidadores autorizados. A solução utiliza Flutter, Java/Spring Boot e '
         'PostgreSQL. O desenvolvimento compreende requisitos, priorização MoSCoW, histórias de usuário e '
-        'modelagem de casos de uso, classes e sequência. A versão avaliada é a tag v1.1.0-tcc1 do '
+        'modelagem de casos de uso, classes e sequência. A versão avaliada é a tag v1.1.1-tcc1 do '
         'repositório do projeto. Com dados sintéticos, foram aprovados cinco cenários funcionais de API, '
         'com 70 verificações HTTP, além de 50 testes automatizados Java e 56 testes Dart. O tempo entre '
         'o envio de uma medição fora da faixa e a consulta do alerta pelo cuidador teve mediana de 90 ms '
@@ -55,7 +55,7 @@ def main():
         'telemonitoring prototype for recording blood pressure, blood glucose and body weight of older '
         'adults and for follow-up by authorized caregivers. The solution uses Flutter, Java/Spring Boot '
         'and PostgreSQL. The development comprises requirements, MoSCoW prioritization, user stories and '
-        'use case, class and sequence modeling. The evaluated version is tag v1.1.0-tcc1 of the project '
+        'use case, class and sequence modeling. The evaluated version is tag v1.1.1-tcc1 of the project '
         'repository. Using synthetic data, five functional API scenarios passed with 70 HTTP checks, in '
         'addition to 50 automated Java tests and 56 Dart tests. The time from submitting an out-of-range '
         'measurement to the caregiver being able to read the alert had a median of 90 ms and a 95th '
@@ -76,7 +76,7 @@ def main():
         'O escopo mantém os perfis Paciente e Cuidador, com vínculo dependente de aceite do paciente. A '
         'arquitetura utiliza Java/Spring Boot, PostgreSQL e Flutter. A revisão técnica de 09/11/2026 e a '
         'revisão de segurança do paciente de 02/12/2026 documentam os testes e as correções resumidos na '
-        'seção 9; a versão avaliada é a tag v1.1.0-tcc1. Os diagramas de classes, de registro e alerta e '
+        'seção 9; a versão avaliada é a tag v1.1.1-tcc1. Os diagramas de classes, de registro e alerta e '
         'de arquitetura foram atualizados para a implementação; os demais diagramas originais são '
         'mantidos como modelagem do projeto, com as diferenças indicadas no texto.')
 
@@ -224,7 +224,7 @@ def main():
         'Concluído. Artigo redigido com os resultados executados.',
         'Entregue em 02/11/2026. Três ciclos de revisão se seguiram: 09/11 (ensaios e correções de '
         'segurança), 17/11 (revisão editorial e normalização ABNT) e 02/12 (correção dos três casos de '
-        'segurança do paciente, medição do RNF03 e publicação da tag v1.1.0-tcc1).',
+        'segurança do paciente, medição do RNF03 e publicação da tag v1.1.1-tcc1).',
     ]
     for linha, texto in zip(quadro_sprints.rows[1:], realizado):
         atual = linha.cells[2].text.strip()

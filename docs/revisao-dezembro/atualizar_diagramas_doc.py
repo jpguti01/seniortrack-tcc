@@ -226,7 +226,7 @@ def main():
         'UC04 e UC09 detalham o registro',
         'UC04 e UC09 detalham o registro, a avaliação e as notificações; UC05 descreve a '
         'correção de medições sem reavaliação automática. As Figuras 2 a 12 foram regeradas a '
-        'partir da versão avaliada em 09/11/2026 e corrigida em 01/12/2026 (tag v1.1.0-tcc1): '
+        'partir da versão avaliada em 09/11/2026 e corrigida em 01/12/2026 (tag v1.1.1-tcc1): '
         'a Figura 5 mostra a recusa da substituição silenciosa de cuidador e a revogação '
         'explícita; a Figura 6, a marcação do estado de avaliação da medição; a Figura 7, o '
         'limiar único por paciente e tipo; e a Figura 8, a minimização do conteúdo da '

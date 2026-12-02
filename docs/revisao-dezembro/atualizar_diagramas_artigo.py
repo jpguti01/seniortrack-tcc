@@ -137,7 +137,7 @@ def main():
     substituir(
         doc,
         'A Figura 2 apresenta Cuidador, Paciente',
-        'A Figura 2 foi regerada a partir do código da versão corrigida (tag v1.1.0-tcc1) e '
+        'A Figura 2 foi regerada a partir do código da versão corrigida (tag v1.1.1-tcc1) e '
         'apresenta Usuario como superclasse de Paciente e Cuidador, RegistroSinalVital com o '
         'atributo statusAvaliacao, LimiarSeguranca com unicidade do par paciente/tipo, Alerta, '
         'SolicitacaoVinculo, ConviteCuidador, DesafioAcesso e os módulos de medicamentos, '

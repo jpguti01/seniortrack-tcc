@@ -90,7 +90,7 @@ ITENS = [
         '4. Versão citável e disponibilidade',
         'As correções de 9 de novembro não haviam sido enviadas ao repositório; por isso o senhor '
         'não as encontrou. Agora estão. A versão avaliada e corrigida está em '
-        'https://github.com/jpguti01/seniortrack-tcc, etiqueta v1.1.0-tcc1. O artigo ganhou a '
+        'https://github.com/jpguti01/seniortrack-tcc, etiqueta v1.1.1-tcc1. O artigo ganhou a '
         'seção "Disponibilidade de código, dados e evidências", com o endereço, a etiqueta, as '
         'instruções de execução e a lista das evidências reproduzíveis. A licença do código e o '
         'DOI da cópia arquivada ainda dependem de nós e estão listados ao final desta carta.'
@@ -137,7 +137,7 @@ ITENS = [
     (
         '9. Diagramas atualizados para a implementação',
         'Todos os diagramas dos dois documentos foram regerados a partir do código da etiqueta '
-        'v1.1.0-tcc1; os fontes em PlantUML estão versionados em docs/revisao-dezembro/'
+        'v1.1.1-tcc1; os fontes em PlantUML estão versionados em docs/revisao-dezembro/'
         'diagramas, de modo que podem ser conferidos e regerados. As mudanças de conteúdo são:\n'
         '• casos de uso: inclusão de "Revogar cuidador" e da nota de que o aceite é recusado '
         'enquanto houver outro cuidador vinculado;\n'
@@ -180,7 +180,7 @@ PENDENTES = (
     'visíveis a preenchê-los sem critério:\n'
     '• a licença do código, hoje marcada no artigo como "a definir pelos autores antes da '
     'submissão";\n'
-    '• o DOI da cópia arquivada, que será gerado no Zenodo a partir da etiqueta v1.1.0-tcc1;\n'
+    '• o DOI da cópia arquivada, que será gerado no Zenodo a partir da etiqueta v1.1.1-tcc1;\n'
     '• a confirmação do estrato Qualis da RECIIS na Plataforma Sucupira — o registro que '
     'localizamos é A3 no quadriênio 2017-2020, acima do piso B1 que o senhor pediu, mas '
     'queremos confirmar antes de afirmar isso no texto;\n'
@@ -198,16 +198,22 @@ FECHO = (
 
 
 def paragrafo(doc, texto, negrito=False, espaco_antes=6, alinhamento=WD_ALIGN_PARAGRAPH.JUSTIFY):
-    p = doc.add_paragraph()
-    p.alignment = alinhamento
-    p.paragraph_format.space_before = Pt(espaco_antes)
-    p.paragraph_format.space_after = Pt(6)
-    for i, linha in enumerate(texto.split('\n')):
+    """Cada linha vira um paragrafo proprio: quebra manual dentro de um
+    paragrafo justificado estica a ultima linha de ponta a ponta."""
+    ultimo = None
+    linhas = [linha for linha in texto.split('\n') if linha.strip()]
+    for i, linha in enumerate(linhas):
+        p = doc.add_paragraph()
+        # linha de lista nao e justificada, para nao abrir buracos entre as palavras
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT if linha.startswith('•') else alinhamento
+        p.paragraph_format.space_before = Pt(espaco_antes if i == 0 else 2)
+        p.paragraph_format.space_after = Pt(6 if i == len(linhas) - 1 else 2)
+        if linha.startswith('•'):
+            p.paragraph_format.left_indent = Cm(0.5)
         run = p.add_run(linha)
         run.bold = negrito
-        if i < len(texto.split('\n')) - 1:
-            run.add_break()
-    return p
+        ultimo = p
+    return ultimo
 
 
 def main():
