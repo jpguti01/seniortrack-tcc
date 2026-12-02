@@ -8,9 +8,9 @@ import copy
 
 import docx
 
-from atualizar_artigo import (achar, definir_texto, definir_texto_celula,
+from atualizar_artigo import (achar, definir_larguras, definir_texto, definir_texto_celula,
                               inserir_paragrafo_depois, inserir_quadro_depois,
-                              quadro_apos, substituir)
+                              primeiro_com_estilo, quadro_apos, substituir)
 
 RAIZ = Path(r'C:\TCC')
 ENTRADA = RAIZ / 'SeniorTrack - Documento de Especificação - TCC1.docx'
@@ -154,6 +154,40 @@ def main():
         'simultâneo em produção e a disponibilidade em janela de sete dias.')
 
     # ------------------------------------------------------------------
+    # 5b. Quadro 7 (metricas da secao 9.2): alinhar ao que foi medido
+    #     Sem isso, o quadro continua dizendo que o desempenho nao foi
+    #     quantificado, contradizendo o Resumo e a secao 9.5.
+    # ------------------------------------------------------------------
+    # US01: o criterio 4 ainda dava como planejada a exibicao de NAO AVALIADO,
+    # que passou a existir na revisao de dezembro.
+    substituir(
+        doc,
+        '4. Sem limiar, o motor não gera alerta',
+        '4. Sem limiar, o motor não gera alerta e a medição é gravada com o estado NAO_AVALIADO, '
+        'devolvido no campo statusAvaliacao e exibido na lista do aplicativo como "Não avaliada • sem '
+        'faixa configurada"; o estado passa a AVALIADO quando um limiar é configurado para o tipo.')
+
+    quadro_metricas = quadro_apos(doc, 'Quadro 7 – Métricas e critérios de aprovação')
+    metricas = {
+        'Regras e integridade':
+            '120 classificações sintéticas concordantes com a regra esperada. O resultado esperado de '
+            'cada exemplo foi calculado pela mesma regra implementada no motor: a concordância mede a '
+            'consistência entre o oráculo e o código, e não desempenho diagnóstico. Idempotência e '
+            'consistência transacional ampliada permanecem pendentes.',
+        'Desempenho':
+            'Meta p95 ≤ 2 s atendida na medição de 02/12/2026: mediana de 90 ms, percentil 95 de '
+            '130 ms e máximo de 152 ms em 40 repetições do cenário "Limiares e alertas", com 40 '
+            'alertas gerados em 40 tentativas. Medida em máquina local, sem rede móvel nem entrega '
+            'em aparelho; capacidade de atendimento simultâneo em produção continua sem avaliação.',
+    }
+    for linha in quadro_metricas.rows:
+        rotulo = linha.cells[0].text.strip()
+        if rotulo in metricas:
+            definir_texto_celula(linha.cells[1], metricas.pop(rotulo))
+    if metricas:
+        raise SystemExit(f'LINHAS NAO ENCONTRADAS no Quadro 7: {sorted(metricas)}')
+
+    # ------------------------------------------------------------------
     # 6. Nova secao 9.7 com os casos de seguranca do paciente
     # ------------------------------------------------------------------
     ancora97 = achar(doc, 'Quadro 9 – Registro da execução dos testes')
@@ -164,15 +198,19 @@ def main():
         fonte_q9 = fonte_q9.getnext()
     fonte_q9 = docx.text.paragraph.Paragraph(fonte_q9, doc)
 
-    h97 = inserir_paragrafo_depois(fonte_q9, '9.7 Casos de segurança do paciente', 'Heading 2')
-    p97 = inserir_paragrafo_depois(h97,
+    # o corpo e a legenda copiam paragrafos de corpo, nao o titulo recem-criado
+    modelo_corpo = ancora97
+    h97 = inserir_paragrafo_depois(fonte_q9, '9.7 Casos de segurança do paciente', 'Heading 2',
+                                   modelo=primeiro_com_estilo(doc, 'Heading 2'))
+    p97 = inserir_paragrafo_depois(h97, modelo=modelo_corpo, texto=
         'Em 02/12/2026 foram executados três casos que a matriz de testes previa de forma genérica e que '
         'nunca haviam sido exercitados de ponta a ponta. Os três reprovaram na versão então vigente, e '
         'os defeitos encontrados não eram de confidencialidade, e sim de segurança do paciente: em um '
         'deles, uma glicemia de 200 mg/dL ficou gravada no histórico, o paciente recebeu uma resposta de '
         'erro e nenhum alerta chegou ao cuidador. O código foi corrigido e os casos foram reexecutados '
         'com o mesmo roteiro. O Quadro 10 registra o comportamento observado antes e depois.')
-    pq11 = inserir_paragrafo_depois(p97, 'Quadro 10 – Casos de segurança do paciente antes e depois da correção')
+    pq11 = inserir_paragrafo_depois(p97, 'Quadro 10 – Casos de segurança do paciente antes e depois da correção',
+                                    modelo=modelo_corpo)
     quadro11 = [
         ['Caso executado', 'Observado antes', 'Observado depois'],
         ['C1 – Paciente com cuidador vinculado aceita a solicitação de um segundo cuidador.',
@@ -192,7 +230,9 @@ def main():
          'HTTP 201 com statusAvaliacao igual a NAO_AVALIADO, na resposta e no histórico. Configurado o '
          'limiar, a medição seguinte retorna AVALIADO.'],
     ]
-    inserir_quadro_depois(pq11, modelo_quadro, quadro11)
+    # o quadro modelo tem colunas estreitas (codigo/prioridade/descricao);
+    # aqui as tres colunas trazem texto longo e precisam de largura propria.
+    definir_larguras(inserir_quadro_depois(pq11, modelo_quadro, quadro11), [4.6, 5.7, 5.7])
     tbl11 = pq11._p.getnext()
     fonte11 = copy.deepcopy(fonte_q9._p)
     tbl11.addnext(fonte11)

@@ -61,7 +61,13 @@ ITENS = [
         'alertaNotificaOCuidadorVinculadoNoMomentoDaAvaliacao).'
     ),
     (
-        '2. Origem do padrão-ouro dos 120 exemplos',
+        '2. Origem do padrão-ouro dos 120 exemplos (atendido em parte)',
+        'Registramos de saída que este ponto não está integralmente atendido: continua sem existir '
+        'um padrão de referência independente. O que fizemos foi revelar a origem do gabarito e '
+        'retirar do texto qualquer leitura de validação clínica. Para fechar o pedido seria '
+        'preciso um conjunto rotulado por profissional de saúde ou por desfecho clínico, '
+        'independente da regra implementada — trabalho que não cabe no prazo deste ciclo e que '
+        'registramos como limitação.\n'
         'O senhor estava certo. O gabarito dos 120 exemplos sintéticos foi derivado da mesma '
         'regra que o sistema implementa (valor fora do intervalo configurado, com margem interna '
         'de 25% para o nível crítico). Não houve julgamento clínico independente. Em '
@@ -72,7 +78,8 @@ ITENS = [
         'por tipo de sinal, as faixas de referência brasileiras citadas (Diretriz Brasileira de '
         'Hipertensão Arterial, SBC/SBH/SBN; metas glicêmicas da Sociedade Brasileira de '
         'Diabetes) e a sensibilidade e a especificidade por tipo, hoje 1,00 nos três casos por '
-        'construção do oráculo.'
+        'construção do oráculo. O quadro de métricas da seção 9.2 do documento de especificação, '
+        'que resumia o ponto sem essa ressalva, foi alinhado ao texto.'
     ),
     (
         '3. RNF03 medido com repetições',
@@ -92,8 +99,14 @@ ITENS = [
         'não as encontrou. Agora estão. A versão avaliada e corrigida está em '
         'https://github.com/jpguti01/seniortrack-tcc, etiqueta v1.1.1-tcc1. O artigo ganhou a '
         'seção "Disponibilidade de código, dados e evidências", com o endereço, a etiqueta, as '
-        'instruções de execução e a lista das evidências reproduzíveis. A licença do código e o '
-        'DOI da cópia arquivada ainda dependem de nós e estão listados ao final desta carta.'
+        'instruções de execução e a lista das evidências reproduzíveis. Os fontes em PlantUML de '
+        'todas as figuras do Apêndice A também passaram a ficar no repositório, em '
+        'docs/revisao-dezembro/diagramas, de modo que cada figura pode ser regerada e conferida.\n'
+        'Duas pendências estão declaradas na própria seção, com todas as letras, por dependerem de '
+        'decisão nossa e não do código: a licença ainda não foi escolhida, de modo que o '
+        'repositório é público para leitura mas não autoriza reuso; e ainda não há cópia arquivada '
+        'com DOI, de forma que a referência citável da versão avaliada é, por ora, a própria tag '
+        'com o commit indicado. As duas serão resolvidas antes da submissão ao periódico.'
     ),
     (
         '5. Comparação com sistemas existentes e protocolo da busca',
@@ -176,10 +189,13 @@ ITENS = [
 ]
 
 PENDENTES = (
-    'Quatro pontos dependem de decisão nossa e ainda não estão fechados; preferimos deixá-los '
-    'visíveis a preenchê-los sem critério:\n'
-    '• a licença do código, hoje marcada no artigo como "a definir pelos autores antes da '
-    'submissão";\n'
+    'Cinco pontos ainda não estão fechados; preferimos deixá-los visíveis a preenchê-los sem '
+    'critério:\n'
+    '• o padrão de referência independente dos 120 exemplos, discutido no item 2 — é a pendência '
+    'de conteúdo mais relevante desta lista, e nenhuma das métricas apresentadas deve ser lida '
+    'como validação clínica enquanto ela existir;\n'
+    '• a licença do código, declarada como pendência na seção Disponibilidade: até a escolha, o '
+    'repositório é público para leitura mas não autoriza reuso;\n'
     '• o DOI da cópia arquivada, que será gerado no Zenodo a partir da etiqueta v1.1.1-tcc1;\n'
     '• a confirmação do estrato Qualis da RECIIS na Plataforma Sucupira — o registro que '
     'localizamos é A3 no quadriênio 2017-2020, acima do piso B1 que o senhor pediu, mas '

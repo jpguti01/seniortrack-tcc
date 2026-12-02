@@ -46,14 +46,58 @@ def substituir(doc, prefixo, texto):
     definir_texto(achar(doc, prefixo), texto)
 
 
-def inserir_paragrafo_depois(paragrafo, texto, estilo=None):
-    novo = copy.deepcopy(paragrafo._p)
+def inserir_paragrafo_depois(paragrafo, texto, estilo=None, modelo=None):
+    """Insere um paragrafo logo depois de `paragrafo`.
+
+    A formatacao vem de `modelo` quando ele e informado, e nao do vizinho.
+    Sem isso, um paragrafo de corpo inserido depois de um titulo herda o
+    estilo e a formatacao direta do titulo: foi assim que a secao
+    Disponibilidade saiu toda em Heading 1 na primeira geracao.
+    """
+    base = modelo if modelo is not None else paragrafo
+    novo = copy.deepcopy(base._p)
     paragrafo._p.addnext(novo)
     p = docx.text.paragraph.Paragraph(novo, paragrafo._parent)
     definir_texto(p, texto)
     if estilo:
         p.style = estilo
     return p
+
+
+def definir_larguras(tabela, larguras_cm):
+    """Fixa a largura das colunas, em centimetros.
+
+    Um quadro copiado herda a grade do modelo. Quando o modelo tinha colunas
+    estreitas (codigo, prioridade, descricao) e o quadro novo traz texto longo
+    nas tres, o Word espreme as duas primeiras e quebra o texto letra a letra.
+    """
+    from docx.shared import Cm
+    from docx.oxml.ns import qn
+
+    tabela.autofit = False
+    tbl_pr = tabela._tbl.tblPr
+    for layout in tbl_pr.findall(qn('w:tblLayout')):
+        tbl_pr.remove(layout)
+    layout = tbl_pr.makeelement(qn('w:tblLayout'), {qn('w:type'): 'fixed'})
+    tbl_pr.append(layout)
+
+    grid = tabela._tbl.find(qn('w:tblGrid'))
+    if grid is not None:
+        colunas = grid.findall(qn('w:gridCol'))
+        for coluna, cm in zip(colunas, larguras_cm):
+            coluna.set(qn('w:w'), str(int(Cm(cm).twips)))
+
+    for linha in tabela.rows:
+        for celula, cm in zip(linha.cells, larguras_cm):
+            celula.width = Cm(cm)
+
+
+def primeiro_com_estilo(doc, nome_estilo):
+    """Primeiro paragrafo com o estilo indicado, para servir de modelo."""
+    for p in doc.paragraphs:
+        if p.style.name == nome_estilo:
+            return p
+    raise SystemExit(f'NENHUM PARAGRAFO COM ESTILO {nome_estilo!r}')
 
 
 def definir_texto_celula(celula, texto):
@@ -290,7 +334,7 @@ def main():
     fonte3 = copy.deepcopy(fonte_q1._p)
     tbl3.addnext(fonte3)
     definir_texto(docx.text.paragraph.Paragraph(fonte3, fonte_q1._parent),
-                  'Fonte: registro da busca em docs/revisao-professor/evidencias/busca-literatura.json '
+                  'Fonte: registro da busca em docs/revisao-dezembro/evidencias/busca-literatura.json '
                   'e busca-dirigida-dois.json, no repositório indicado na seção Disponibilidade.')
 
     # ------------------------------------------------------------------
@@ -542,7 +586,8 @@ def main():
          'quilogramas, e o valor isolado não é interpretável sem altura, composição corporal e '
          'variação no tempo.', grade, metricas],
     ]
-    inserir_quadro_depois(pq10, modelo_quadro, quadro10)
+    # a primeira coluna traz a faixa e a referencia citada: precisa de largura
+    definir_larguras(inserir_quadro_depois(pq10, modelo_quadro, quadro10), [5.5, 5.5, 6.0])
     tbl10 = pq10._p.getnext()
     fonte10 = copy.deepcopy(fonte_q1._p)
     tbl10.addnext(fonte10)
@@ -615,9 +660,15 @@ def main():
          'ambiente local. A execução exige JDK 21, Flutter 3.47 e um PostgreSQL 16, que o script sobe '
          'em contêiner; o roteiro completo está no README do repositório. Todos os ensaios utilizam '
          'contas, telefones e valores sintéticos: nenhum dado de pessoa real foi utilizado ou '
-         'publicado. Licença do código: «a definir pelos autores antes da submissão». Uma cópia '
-         'arquivada da tag avaliada será depositada em repositório com DOI, e o identificador será '
-         'incluído nesta seção.', None),
+         'publicado. Os fontes em PlantUML de todas as figuras do Apêndice A estão em '
+         'docs/revisao-dezembro/diagramas e podem ser regerados a partir do repositório.', None),
+        ('Duas pendências desta seção estão declaradas de forma explícita, por não dependerem do '
+         'código e sim de decisão dos autores, e serão resolvidas antes da submissão ao periódico. '
+         'Primeira: a licença do código ainda não foi escolhida, de modo que o repositório, embora '
+         'público para leitura, não autoriza reuso; até a escolha, vale o direito autoral padrão. '
+         'Segunda: ainda não há cópia arquivada com DOI — o depósito será feito a partir da tag '
+         'v1.1.1-tcc1 e o identificador substituirá esta frase. Enquanto isso, a referência citável '
+         'da versão avaliada é a própria tag, com o commit indicado acima.', None),
         ('Contribuição dos autores', 'Heading 1'),
         ('Os quatro autores participaram de todas as etapas do trabalho, da concepção à revisão final '
          'do manuscrito, e respondem conjuntamente pelo conteúdo. A indicação a seguir registra a '
@@ -651,9 +702,13 @@ def main():
          'envolver pesquisa com seres humanos, não foi submetido a Comitê de Ética em Pesquisa; '
          'qualquer estudo futuro com pessoas idosas e cuidadores exigirá essa submissão.', None),
     ]
+    # modelos fixos: o corpo copia um paragrafo de corpo e o titulo, um titulo.
+    modelo_corpo = ancora
+    modelo_titulo = primeiro_com_estilo(doc, 'Heading 1')
     anterior = ancora
     for texto, estilo in blocos:
-        anterior = inserir_paragrafo_depois(anterior, texto, estilo)
+        modelo = modelo_titulo if estilo == 'Heading 1' else modelo_corpo
+        anterior = inserir_paragrafo_depois(anterior, texto, estilo, modelo=modelo)
 
     # ------------------------------------------------------------------
     # 13. Referencias
@@ -705,8 +760,9 @@ def main():
     quadro_testes = quadro_apos(doc, 'Quadro 6 – Resultados dos testes automatizados e funcionais')
     definir_texto_celula(quadro_testes.rows[1].cells[1], '50 testes Java aprovados; sem falhas ou erros.')
     definir_texto_celula(quadro_testes.rows[1].cells[2],
-        'Regras, acesso alternativo, sessões, convites, medicamentos, regressão de segurança e os dez '
-        'testes de segurança do paciente (vínculo, unicidade do limiar e estado da avaliação); JDK 21.')
+        'Regras, acesso alternativo, sessões, convites, medicamentos, regressão de segurança e os doze '
+        'testes de segurança do paciente (vínculo, revogação, unicidade do limiar, estado da avaliação '
+        'e destino da notificação); JDK 21.')
     definir_texto_celula(quadro_testes.rows[2].cells[1], '56 testes Dart aprovados; sem falhas reportadas.')
     definir_texto_celula(quadro_testes.rows[2].cells[2],
         'Interface, dados e recursos de apoio, incluindo conexão recusada, timeout e a leitura e '

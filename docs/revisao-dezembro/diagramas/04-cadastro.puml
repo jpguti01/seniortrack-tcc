@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor "Pessoa" as U
+participant Flutter as F
+participant AuthController as C
+participant "PacienteService / CuidadorService" as S
+participant "ConviteCuidadorService" as V
+database PostgreSQL as D
+participant JwtService as J
+U -> F : informar dados e perfil
+F -> C : POST /auth/cadastro/{paciente|cuidador}
+C -> S : cadastrar(conta, senha)
+S -> S : validar / BCrypt
+S -> D : salvar conta
+opt cuidador com código de convite
+ C -> V : aceitar(codigoConvite, cuidador)
+ V -> D : bloquear convite, validar e vincular
+end
+C -> J : gerarToken(usuario)
+J --> C : JWT com identidade/perfil/versão
+C --> F : 201 + sessão
+F --> U : abrir perfil
+note over C,D : Cadastro de cuidador é transacional.\nNão cadastra paciente e limiares em cascata.
+
+@enduml

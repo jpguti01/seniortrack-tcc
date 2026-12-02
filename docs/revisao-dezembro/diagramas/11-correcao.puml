@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor Paciente as P
+participant Flutter as F
+participant RegistroSinalVitalController as C
+participant AutorizacaoService as A
+participant RegistroSinalVitalService as S
+database PostgreSQL as D
+P -> F : corrigir última medição
+F -> C : PUT /registrosinalvital/paciente/{id}/ultimo
+C -> A : garantirProprioPaciente
+C -> S : editarUltimo(id, novoValor)
+S -> D : buscar último por horaRegistro DESC
+alt existe registro
+ S -> D : atualizar valor
+ C --> F : 200 + registro
+else sem registro
+ C --> F : 400
+end
+note over S,D : Sem preservação da versão anterior, justificativa\nou reavaliação automática do alerta. Não é edição cadastral.
+opt exclusão do último registro
+ F -> C : DELETE /registrosinalvital/paciente/{id}/ultimo
+ C -> A : garantirProprioPaciente
+ C -> S : excluirUltimo
+ S -> D : buscar último / remover
+ C --> F : 204 se concluída
+end
+
+@enduml

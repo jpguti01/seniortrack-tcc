@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor "Paciente ou cuidador" as U
+participant Flutter as F
+participant RegistroSinalVitalController as C
+participant AutorizacaoService as A
+participant RegistroSinalVitalService as S
+database PostgreSQL as D
+U -> F : abrir histórico e escolher filtros
+F -> C : GET /registrosinalvital/paciente/{id}\n?tipo&desde&ate
+C -> A : garantirAcessoAoPaciente
+alt próprio paciente ou cuidador atual
+ C -> S : filtrarPorPaciente
+ S -> D : período completo, senão tipo, senão todos
+ D --> S : registros por horaRegistro DESC
+ S --> C : lista
+ C --> F : 200 + lista
+else sem autorização
+ C --> F : 403
+end
+note over S,D : Período completo prevalece sobre tipo;\ncombinação de filtros permanece pendente.
+
+@enduml

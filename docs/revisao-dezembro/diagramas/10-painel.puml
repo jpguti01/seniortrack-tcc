@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor Cuidador as U
+participant "Flutter / serviços de resumo" as F
+participant "Controllers protegidos" as C
+participant "PacienteService / AlertaService\nMedicamentoService / SosService / BemEstarService" as S
+database PostgreSQL as D
+U -> F : abrir painel
+F -> C : GET /pacientes
+C -> S : listarPorCuidador(id do token)
+S -> D : consultar somente vinculados
+C --> F : lista autorizada
+F -> C : GET /cuidador/painel
+C -> S : doses do dia, SOS pendente, bem-estar
+S -> D : consultar módulos por paciente
+C --> F : DTOs de resumo
+loop paciente selecionado
+ F -> C : GET /registrosinalvital/paciente/{id}\nGET /alertas/paciente/{id}
+ C -> S : autorizar e consultar
+ C --> F : resultados ou erro
+end
+F -> F : priorizar SOS / alertas / pendências\ndistinguir vazio de indisponível
+F --> U : painel ou aviso de dados incompletos
+
+@enduml

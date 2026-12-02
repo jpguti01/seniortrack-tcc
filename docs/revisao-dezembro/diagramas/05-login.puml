@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+
+actor Usuário as U
+participant Flutter as F
+participant AuthController as C
+participant "AuthenticationManager / AcessoAlternativoService" as A
+database PostgreSQL as D
+participant JwtService as J
+U -> F : e-mail, senha, perfil
+F -> C : POST /auth/login
+C -> A : autenticar credenciais
+A -> D : consultar conta/hash/versão
+alt credenciais corretas
+ A -> J : gerar sessão JWT
+ J --> A : token
+ A --> C : sessão
+ C --> F : 200 + sessão
+ F --> U : tela do perfil
+else credenciais incorretas
+ C --> F : 401
+ F --> U : erro de autenticação
+end
+note over F,A : SMS/WhatsApp e Google são fluxos alternativos\ndependentes de configuração; biometria é local.
+
+@enduml

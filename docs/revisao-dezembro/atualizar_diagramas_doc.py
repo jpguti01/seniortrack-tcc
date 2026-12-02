@@ -31,7 +31,10 @@ from atualizar_artigo import achar, definir_texto, substituir  # noqa: E402
 RAIZ = Path(r'C:\TCC')
 ARQUIVO = RAIZ / 'SeniorTrack - Documento de Especificação - TCC1 - rev dez.docx'
 DEZ = RAIZ / 'docs' / 'revisao-dezembro' / 'diagramas'
-NOV = RAIZ / 'docs' / 'revisao-professor' / 'diagramas'
+# Os diagramas inalterados desde novembro foram copiados para a pasta de
+# dezembro: a de novembro fica fora do repositorio publico pelo .gitignore,
+# e o artigo afirma que todos os fontes podem ser conferidos.
+NOV = DEZ
 
 LARGURA_MAX_CM = 16.0
 ALTURA_MAX_CM = 21.0
