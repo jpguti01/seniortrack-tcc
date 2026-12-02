@@ -1,0 +1,70 @@
+{
+  "data": "2026-12-02T14:13:36.449347-03:00",
+  "rotulo": "antes",
+  "ambiente": "Windows-11-10.0.26300-SP0",
+  "base": "http://127.0.0.1:8082",
+  "casos": [
+    {
+      "caso": "C1 segundo cuidador substituindo o primeiro",
+      "resultado": "NAO CONFORME",
+      "observado": {
+        "status_aceite_segundo_cuidador": 204,
+        "mensagem": null,
+        "primeiro_mantem_acesso": false,
+        "segundo_tem_acesso": true,
+        "status_revogacao_pelo_paciente": 403,
+        "primeiro_apos_revogacao": false
+      },
+      "erro": null
+    },
+    {
+      "caso": "C2 dois limiares para o mesmo paciente e tipo",
+      "resultado": "NAO CONFORME",
+      "observado": {
+        "status_primeiro_limiar": 201,
+        "status_segundo_limiar": 201,
+        "limiares_persistidos_para_o_tipo": 2,
+        "faixa_vigente": [
+          [
+            80.0,
+            130.0
+          ],
+          [
+            70.0,
+            140.0
+          ]
+        ],
+        "status_registro_fora_da_faixa": 403,
+        "status_avaliacao_do_registro": null,
+        "alertas_gerados": 0,
+        "gravidade": null,
+        "medicao_gravada_no_historico": true,
+        "medicao_gravada_sem_alerta": true
+      },
+      "erro": null
+    },
+    {
+      "caso": "C3 paciente sem limiar configurado",
+      "resultado": "NAO CONFORME",
+      "observado": {
+        "status_registro": 201,
+        "status_avaliacao_na_resposta": null,
+        "status_avaliacao_no_historico": null,
+        "alertas_gerados": 0,
+        "status_avaliacao_com_limiar": null
+      },
+      "erro": null
+    }
+  ],
+  "rnf03": {
+    "repeticoes": 40,
+    "alertas_gerados": 40,
+    "mediana_ms": 81.3,
+    "p95_ms": 117.828,
+    "minimo_ms": 37.859,
+    "maximo_ms": 134.218,
+    "meta_ms": 2000,
+    "aprovado": true,
+    "alcance": "Do envio da medicao fora da faixa ate o alerta ficar consultavel pelo cuidador, em maquina local, com canais externos desativados; nao mede entrega em aparelho."
+  }
+}

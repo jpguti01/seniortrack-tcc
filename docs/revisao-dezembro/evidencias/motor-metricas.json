@@ -1,0 +1,38 @@
+{
+  "data": "2026-12-02T14:18:05.032606-03:00",
+  "metricas": [
+    {
+      "tipo": "PRESSAO_ARTERIAL",
+      "n": 40,
+      "VP": 24,
+      "VN": 16,
+      "FP": 0,
+      "FN": 0,
+      "sensibilidade": 1.0,
+      "especificidade": 1.0,
+      "classificacoes_corretas": 40
+    },
+    {
+      "tipo": "GLICEMIA",
+      "n": 40,
+      "VP": 24,
+      "VN": 16,
+      "FP": 0,
+      "FN": 0,
+      "sensibilidade": 1.0,
+      "especificidade": 1.0,
+      "classificacoes_corretas": 40
+    },
+    {
+      "tipo": "PESO",
+      "n": 40,
+      "VP": 24,
+      "VN": 16,
+      "FP": 0,
+      "FN": 0,
+      "sensibilidade": 1.0,
+      "especificidade": 1.0,
+      "classificacoes_corretas": 40
+    }
+  ]
+}

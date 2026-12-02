@@ -2,8 +2,13 @@ package br.com.tcc.monitoramento.model;
 
 import jakarta.persistence.*;
 
+// RF08: um unico intervalo vigente por paciente e tipo de sinal. A restricao
+// de unicidade no banco e' a ultima barreira: sem ela, duas linhas para o mesmo
+// par derrubam a avaliacao da medicao no MotorRegrasService.
 @Entity
-@Table(name = "tb_limiar_seguranca")
+@Table(name = "tb_limiar_seguranca",
+        uniqueConstraints = @UniqueConstraint(name = "uk_limiar_paciente_tipo",
+                columnNames = {"paciente_id", "tipo_sinal_vital"}))
 public class LimiarSeguranca {
 
     @Id
@@ -14,6 +19,23 @@ public class LimiarSeguranca {
     private RegistroSinalVital.TipoSinalVital tipoSinalVital;
     private double valorMax;
     private double valorMin;
+
+    @Column(length = 1000)
+    private String referencia;
+    @Column(length = 1000)
+    private String contexto;
+    private java.time.LocalDateTime atualizadoEm;
+    @Version
+    private Long versao;
+
+    public String getReferencia() { return referencia; }
+    public void setReferencia(String referencia) { this.referencia = referencia; }
+    public String getContexto() { return contexto; }
+    public void setContexto(String contexto) { this.contexto = contexto; }
+    public java.time.LocalDateTime getAtualizadoEm() { return atualizadoEm; }
+    public Long getVersao() { return versao; }
+    @PrePersist @PreUpdate
+    void atualizarHorario() { atualizadoEm = java.time.LocalDateTime.now(); }
 
     @ManyToOne
     @JoinColumn(name = "paciente_id") // Cria a FK para Paciente

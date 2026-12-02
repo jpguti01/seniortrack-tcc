@@ -91,6 +91,17 @@ public class PacienteController {
         return ResponseEntity.noContent().build();
     }
 
+    // RF05: o paciente encerra o vínculo com o cuidador atual. Passo explícito
+    // exigido antes de aceitar outro cuidador, para que a troca nunca aconteça
+    // em silêncio (ver SolicitacaoVinculoService.aceitar).
+    @DeleteMapping("/{id}/cuidador")
+    public ResponseEntity<Void> revogarCuidador(@PathVariable Long id,
+                                                 @AuthenticationPrincipal UsuarioAutenticado usuario) {
+        autorizacaoService.garantirProprioPaciente(id, usuario);
+        solicitacaoVinculoService.revogarCuidador(id);
+        return ResponseEntity.noContent().build();
+    }
+
     private void garantirDonoDaSolicitacao(Long solicitacaoId, UsuarioAutenticado usuario) {
         SolicitacaoVinculo solicitacao = solicitacaoVinculoService.buscarPorId(solicitacaoId);
         if (usuario.getTipo() != TipoUsuario.PACIENTE || !solicitacao.getPaciente().getId().equals(usuario.getId())) {

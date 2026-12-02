@@ -6,6 +6,7 @@ import br.com.tcc.monitoramento.model.Gravidade;
 import br.com.tcc.monitoramento.model.LimiarSeguranca;
 import br.com.tcc.monitoramento.model.Paciente;
 import br.com.tcc.monitoramento.model.RegistroSinalVital;
+import br.com.tcc.monitoramento.model.RegistroSinalVital.StatusAvaliacao;
 import br.com.tcc.monitoramento.repository.AlertaRepository;
 import br.com.tcc.monitoramento.repository.LimiarSegurancaRepository;
 import br.com.tcc.monitoramento.repository.RegistroSinalVitalRepository;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -47,20 +49,31 @@ public class MotorRegrasService {
     public void analisarRegistro(RegistroSinalVital registro) {
         Long pacienteId = registro.getPaciente().getId();
 
-        Optional<LimiarSeguranca> limiarOpt = limiarSegurancaRepository
-                .findByPacienteIdAndTipoSinalVital(pacienteId, registro.getTipoSinalVital());
+        // Lista ordenada do mais recente para o mais antigo: se houver mais de
+        // uma linha para o mesmo par paciente/tipo (base legada anterior a
+        // restricao de unicidade), a avaliacao usa a configuracao mais recente
+        // em vez de falhar e deixar a medicao sem avaliar.
+        List<LimiarSeguranca> limiares = limiarSegurancaRepository
+                .findByPacienteIdAndTipoSinalVitalOrderByIdDesc(pacienteId, registro.getTipoSinalVital());
 
-        if (limiarOpt.isEmpty()) {
-            // Sem limiar configurado para este tipo de sinal ainda (RF08 nao foi feito pelo
-            // cuidador) - nao ha o que avaliar.
+        if (limiares.isEmpty()) {
+            // RNF11: sem limiar configurado (RF08 ainda nao foi feito pelo
+            // cuidador) a medicao fica marcada como NAO_AVALIADO, para nao ser
+            // confundida com uma medicao dentro da faixa.
             log.debug("Nenhum limiar configurado para paciente {} / {}", pacienteId, registro.getTipoSinalVital());
+            marcar(registro, StatusAvaliacao.NAO_AVALIADO);
             return;
         }
+        if (limiares.size() > 1) {
+            log.warn("Paciente {} / {} tem {} limiares cadastrados; avaliando pelo mais recente (id {}).",
+                    pacienteId, registro.getTipoSinalVital(), limiares.size(), limiares.get(0).getId());
+        }
 
-        LimiarSeguranca limiar = limiarOpt.get();
+        LimiarSeguranca limiar = limiares.get(0);
         double valor = registro.getValorSinalVital();
 
         Optional<Gravidade> gravidade = ClassificadorGravidade.classificar(valor, limiar);
+        marcar(registro, StatusAvaliacao.AVALIADO);
         if (gravidade.isEmpty()) {
             return;
         }
@@ -89,6 +102,16 @@ public class MotorRegrasService {
                 formatar(limiar.getValorMin()), formatar(limiar.getValorMax()),
                 persistente ? " Fora da faixa também ontem." : "");
         notificacaoService.notificarCuidador(cuidador, titulo, texto, critico || persistente);
+    }
+
+    // Grava o estado da avaliacao no proprio registro (RNF11). O historico e a
+    // interface passam a distinguir "avaliado" de "nunca avaliado".
+    private void marcar(RegistroSinalVital registro, StatusAvaliacao status) {
+        if (registro.getStatusAvaliacao() == status) {
+            return;
+        }
+        registro.setStatusAvaliacao(status);
+        registroSinalVitalRepository.save(registro);
     }
 
     private boolean foraDaFaixaNoDiaAnterior(RegistroSinalVital registro, LimiarSeguranca limiar) {

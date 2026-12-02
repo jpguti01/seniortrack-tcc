@@ -1,0 +1,599 @@
+{
+  "data": "2026-12-02T14:18:05.032606-03:00",
+  "ambiente": "Windows-11-10.0.26300-SP0",
+  "base": "http://127.0.0.1:8082",
+  "cenarios": [
+    {
+      "cenario": "Cadastro e login",
+      "resultado": "APROVADO",
+      "verificacoes_http": 12,
+      "falha": null
+    },
+    {
+      "cenario": "Vinculo entre contas",
+      "resultado": "APROVADO",
+      "verificacoes_http": 35,
+      "falha": null
+    },
+    {
+      "cenario": "Medicoes e historico",
+      "resultado": "APROVADO",
+      "verificacoes_http": 7,
+      "falha": null
+    },
+    {
+      "cenario": "Limiares e alertas",
+      "resultado": "APROVADO",
+      "verificacoes_http": 9,
+      "falha": null
+    },
+    {
+      "cenario": "Controle de acesso",
+      "resultado": "APROVADO",
+      "verificacoes_http": 7,
+      "falha": null
+    }
+  ],
+  "requisicoes": [
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/paciente",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 197.397
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/paciente",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 96.407
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/paciente",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 103.071
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/paciente",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 121.505
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/paciente",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 97.704
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/paciente",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 169.125
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/cuidador",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 153.779
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/cuidador",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 76.758
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/cadastro/cuidador",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 123.958
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/login",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 204.5
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/login",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 149.5
+    },
+    {
+      "metodo": "POST",
+      "rota": "/auth/login",
+      "esperado": 401,
+      "observado": 401,
+      "aprovado": true,
+      "duracao_ms": 162.471
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 32.23
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/44",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 26.677
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 9.229
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/45/recusar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 37.026
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/44",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 7.266
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 30.344
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/44",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 21.99
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 40.084
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/46/aceitar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 54.714
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/44",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 38.882
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 50.718
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/45",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 14.406
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 14.403
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/47/aceitar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 28.249
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/45",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 28.712
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 24.079
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/46",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 38.145
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 19.548
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/48/aceitar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 26.72
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/46",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 29.473
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 29.774
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/47",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 32.978
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 19.799
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/49/aceitar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 17.862
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/47",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 30.802
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 51.679
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/48",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 31.277
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 14.489
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/50/aceitar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 45.823
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/48",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 37.289
+    },
+    {
+      "metodo": "POST",
+      "rota": "/cuidador/pacientes/vincular",
+      "esperado": 202,
+      "observado": 202,
+      "aprovado": true,
+      "duracao_ms": 31.356
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/49",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 13.823
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/solicitacoes-vinculo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 27.994
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/pacientes/solicitacoes-vinculo/51/aceitar",
+      "esperado": 204,
+      "observado": 204,
+      "aprovado": true,
+      "duracao_ms": 38.858
+    },
+    {
+      "metodo": "GET",
+      "rota": "/pacientes/49",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 8.577
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 14.327
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 30.452
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 15.137
+    },
+    {
+      "metodo": "GET",
+      "rota": "/registrosinalvital/paciente/44",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 35.008
+    },
+    {
+      "metodo": "PUT",
+      "rota": "/registrosinalvital/paciente/44/ultimo",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 46.043
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 55.285
+    },
+    {
+      "metodo": "GET",
+      "rota": "/registrosinalvital/paciente/45",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 35.077
+    },
+    {
+      "metodo": "POST",
+      "rota": "/limiarseguranca",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 23.163
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 32.059
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 47.892
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 35.627
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 26.63
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 201,
+      "observado": 201,
+      "aprovado": true,
+      "duracao_ms": 22.511
+    },
+    {
+      "metodo": "GET",
+      "rota": "/alertas/paciente/44",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 49.532
+    },
+    {
+      "metodo": "POST",
+      "rota": "/limiarseguranca",
+      "esperado": 400,
+      "observado": 400,
+      "aprovado": true,
+      "duracao_ms": 38.701
+    },
+    {
+      "metodo": "POST",
+      "rota": "/limiarseguranca",
+      "esperado": 400,
+      "observado": 400,
+      "aprovado": true,
+      "duracao_ms": 32.234
+    },
+    {
+      "metodo": "GET",
+      "rota": "/registrosinalvital/paciente/44",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 39.049
+    },
+    {
+      "metodo": "POST",
+      "rota": "/registrosinalvital",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 20.103
+    },
+    {
+      "metodo": "GET",
+      "rota": "/cuidador",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 36.622
+    },
+    {
+      "metodo": "GET",
+      "rota": "/cuidador/6",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 13.511
+    },
+    {
+      "metodo": "GET",
+      "rota": "/cuidador",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 15.096
+    },
+    {
+      "metodo": "OPTIONS",
+      "rota": "/registrosinalvital",
+      "esperado": 403,
+      "observado": 403,
+      "aprovado": true,
+      "duracao_ms": 30.806
+    },
+    {
+      "metodo": "OPTIONS",
+      "rota": "/registrosinalvital",
+      "esperado": 200,
+      "observado": 200,
+      "aprovado": true,
+      "duracao_ms": 23.956
+    }
+  ]
+}

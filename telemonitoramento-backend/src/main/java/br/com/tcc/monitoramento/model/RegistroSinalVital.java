@@ -35,6 +35,15 @@ public class RegistroSinalVital {
         }
     }
 
+    // RNF11 (seguranca clinica): distingue explicitamente uma medicao que foi
+    // comparada com um limiar de outra que nunca chegou a ser avaliada porque
+    // nao havia limiar configurado para o tipo. Sem este estado, as duas ficam
+    // indistinguiveis no historico e uma medicao nao avaliada parece normal.
+    public enum StatusAvaliacao {
+        NAO_AVALIADO,
+        AVALIADO
+    }
+
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -48,6 +57,13 @@ public class RegistroSinalVital {
 
 @Column(name = "hora_registro", nullable = false)
     private LocalDateTime horaRegistro;
+
+@Enumerated(EnumType.STRING)
+// Nao e' NOT NULL de proposito: a coluna e' adicionada por ddl-auto=update em
+// bases que ja tem registros, e linhas antigas ficam nulas. O getter normaliza
+// nulo para NAO_AVALIADO, que e' a leitura segura.
+@Column(name = "status_avaliacao", length = 20)
+    private StatusAvaliacao statusAvaliacao = StatusAvaliacao.NAO_AVALIADO;
 
 
     //associação
@@ -111,6 +127,17 @@ public void setHoraRegistro(LocalDateTime horaRegistro) {
 
     public void setPaciente(Paciente paciente) {
         this.paciente = paciente;
+    }
+
+    // Definido apenas pelo MotorRegrasService depois da avaliacao (RNF11); por
+    // isso e' somente leitura no JSON, como horaRegistro.
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    public StatusAvaliacao getStatusAvaliacao() {
+        return statusAvaliacao == null ? StatusAvaliacao.NAO_AVALIADO : statusAvaliacao;
+    }
+
+    public void setStatusAvaliacao(StatusAvaliacao statusAvaliacao) {
+        this.statusAvaliacao = statusAvaliacao;
     }
 
 }

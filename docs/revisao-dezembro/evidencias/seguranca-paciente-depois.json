@@ -1,0 +1,68 @@
+{
+  "data": "2026-12-02T14:17:35.950204-03:00",
+  "rotulo": "depois",
+  "ambiente": "Windows-11-10.0.26300-SP0",
+  "base": "http://127.0.0.1:8082",
+  "casos": [
+    {
+      "caso": "C1 segundo cuidador substituindo o primeiro",
+      "resultado": "CONFORME",
+      "observado": {
+        "status_aceite_segundo_cuidador": 400,
+        "mensagem": "Este paciente já tem um cuidador vinculado. Encerre o vínculo atual antes de aceitar outro cuidador.",
+        "primeiro_mantem_acesso": true,
+        "segundo_tem_acesso": false,
+        "status_revogacao_pelo_paciente": 204,
+        "primeiro_apos_revogacao": false,
+        "status_aceite_apos_revogacao": 204,
+        "segundo_apos_revogacao": true
+      },
+      "erro": null
+    },
+    {
+      "caso": "C2 dois limiares para o mesmo paciente e tipo",
+      "resultado": "CONFORME",
+      "observado": {
+        "status_primeiro_limiar": 201,
+        "status_segundo_limiar": 201,
+        "limiares_persistidos_para_o_tipo": 1,
+        "faixa_vigente": [
+          [
+            70.0,
+            140.0
+          ]
+        ],
+        "status_registro_fora_da_faixa": 201,
+        "status_avaliacao_do_registro": "AVALIADO",
+        "alertas_gerados": 1,
+        "gravidade": "CRITICO",
+        "medicao_gravada_no_historico": true,
+        "medicao_gravada_sem_alerta": false
+      },
+      "erro": null
+    },
+    {
+      "caso": "C3 paciente sem limiar configurado",
+      "resultado": "CONFORME",
+      "observado": {
+        "status_registro": 201,
+        "status_avaliacao_na_resposta": "NAO_AVALIADO",
+        "status_avaliacao_no_historico": "NAO_AVALIADO",
+        "alertas_gerados": 0,
+        "status_avaliacao_com_limiar": "AVALIADO"
+      },
+      "erro": null
+    }
+  ],
+  "rnf03": {
+    "repeticoes": 40,
+    "alertas_gerados": 40,
+    "mediana_ms": 85.053,
+    "p95_ms": 140.088,
+    "minimo_ms": 44.748,
+    "maximo_ms": 156.044,
+    "meta_ms": 2000,
+    "aprovado": true,
+    "alcance": "Do envio da medicao fora da faixa ate o alerta ficar consultavel pelo cuidador, em maquina local, com canais externos desativados; nao mede entrega em aparelho."
+  }
+}

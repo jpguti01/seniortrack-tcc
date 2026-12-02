@@ -38,8 +38,30 @@ public class LimiarSegurancaService {
         }
 
         // UC-04, fluxo alternativo A1: o minimo nao pode ser igual ou maior que o maximo.
-        if (limiarSeguranca.getValorMin() >= limiarSeguranca.getValorMax()) {
+        if (!Double.isFinite(limiarSeguranca.getValorMin()) || !Double.isFinite(limiarSeguranca.getValorMax()) ||
+                limiarSeguranca.getValorMin() >= limiarSeguranca.getValorMax()) {
             throw new NegocioException("O valor mínimo deve ser menor que o valor máximo.");
+        }
+
+        if (limiarSeguranca.getReferencia() == null || limiarSeguranca.getReferencia().isBlank()) {
+            limiarSeguranca.setReferencia("Faixa individualizada informada pelo cuidador; referencia clinica nao declarada.");
+        }
+
+        // RF08: politica de substituicao. Um paciente tem no maximo um intervalo
+        // vigente por tipo de sinal. Reconfigurar o mesmo tipo atualiza a linha
+        // existente em vez de criar uma segunda: duas linhas para o mesmo par
+        // paciente/tipo deixariam a avaliacao da medicao sem limiar definido.
+        List<LimiarSeguranca> existentes = limiarSegurancaRepository
+                .findByPacienteIdAndTipoSinalVitalOrderByIdDesc(limiarSeguranca.getPaciente().getId(),
+                        limiarSeguranca.getTipoSinalVital());
+        if (!existentes.isEmpty()) {
+            LimiarSeguranca vigente = existentes.get(0);
+            vigente.setValorMin(limiarSeguranca.getValorMin());
+            vigente.setValorMax(limiarSeguranca.getValorMax());
+            vigente.setReferencia(limiarSeguranca.getReferencia());
+            vigente.setContexto(limiarSeguranca.getContexto());
+            vigente.setCuidador(limiarSeguranca.getCuidador());
+            return limiarSegurancaRepository.save(vigente);
         }
 
         return limiarSegurancaRepository.save(limiarSeguranca);

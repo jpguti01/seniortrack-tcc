@@ -48,6 +48,26 @@ class SinalVitalCard extends StatelessWidget {
                     _formatoHora.format(sinal.horaRegistro.toLocal()),
                     style: const TextStyle(color: AppTheme.textoSecundario, fontSize: 13),
                   ),
+                  // RNF11: uma medição sem limiar configurado não foi comparada
+                  // com faixa nenhuma. Dizer isso é mais seguro do que deixá-la
+                  // com a mesma aparência de uma medição dentro da faixa.
+                  if (!sinal.avaliado) ...[
+                    const SizedBox(height: 4),
+                    Semantics(
+                      label: 'Medição não avaliada: ainda não há faixa configurada para este tipo.',
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: AppTheme.atencao.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text(
+                          'Não avaliada • sem faixa configurada',
+                          style: TextStyle(fontSize: 12, color: AppTheme.textoSecundario),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

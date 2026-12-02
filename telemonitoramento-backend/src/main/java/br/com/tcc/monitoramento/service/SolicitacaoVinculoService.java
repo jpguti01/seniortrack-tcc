@@ -59,14 +59,41 @@ public class SolicitacaoVinculoService {
 
     // So o proprio paciente da solicitacao pode aceitar - a checagem de posse
     // fica no controller (AutorizacaoService), aqui so a regra de negocio.
+    //
+    // RF05/RNF11: aceitar NAO pode trocar o cuidador vigente em silencio. Antes
+    // desta regra, o aceite de um segundo cuidador reatribuia o paciente e o
+    // cuidador anterior perdia o acesso ao historico e aos alertas sem nenhum
+    // aviso - ninguem passava a acompanhar aquele paciente de fato. A troca
+    // agora e' um ato deliberado em dois passos: o paciente revoga o vinculo
+    // atual (revogarCuidador) e so entao aceita a nova solicitacao. O mesmo
+    // criterio ja valia para o convite (ConviteCuidadorService.aceitar).
     public void aceitar(Long solicitacaoId) {
         SolicitacaoVinculo solicitacao = buscarPendente(solicitacaoId);
         Cuidador cuidador = solicitacao.getCuidador();
         Paciente paciente = solicitacao.getPaciente();
+
+        Cuidador atual = paciente.getCuidador();
+        if (atual != null && !atual.getId().equals(cuidador.getId())) {
+            throw new NegocioException("Este paciente já tem um cuidador vinculado. "
+                    + "Encerre o vínculo atual antes de aceitar outro cuidador.");
+        }
+
         cuidador.adicionarPaciente(paciente);
         pacienteRepository.save(paciente);
         solicitacao.setStatus(Status.ACEITA);
         solicitacaoRepository.save(solicitacao);
+    }
+
+    // RF05: encerramento do vinculo pelo proprio paciente. E' o passo explicito
+    // que habilita a troca de cuidador; a posse e' conferida no controller.
+    public void revogarCuidador(Long pacienteId) {
+        Paciente paciente = pacienteRepository.findById(pacienteId)
+                .orElseThrow(() -> new NegocioException("Paciente não encontrado."));
+        if (paciente.getCuidador() == null) {
+            throw new NegocioException("Este paciente não tem cuidador vinculado.");
+        }
+        paciente.setCuidador(null);
+        pacienteRepository.save(paciente);
     }
 
     public void recusar(Long solicitacaoId) {
